@@ -11,7 +11,7 @@
 *,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
 html,body{min-height:100vh;background:#EAF4FB;font-family:'Barlow',system-ui,sans-serif;color:#333}
 #app{min-height:100vh}
-body.text-lg{font-size:118%}
+body.text-lg .container{zoom:1.2;max-width:767px}
 
 /* ---------- Welcome overlay ---------- */
 .welcome-overlay{position:fixed;inset:0;z-index:100;background:#EAF4FB;display:flex;align-items:center;justify-content:center;cursor:pointer;transition:opacity .4s ease,visibility .4s ease}
@@ -178,6 +178,7 @@ input[type=text]:focus,textarea:focus,select:focus{outline:none;border-color:#00
   .welcome-overlay,.header,.tabs,.btn-row,.home-foot,.foot-note,.no-print,.tool-head,.card,.style-bar{display:none!important}
   html,body{background:white}
   body.text-lg{font-size:100%}
+  body.text-lg .container{zoom:1;max-width:none}
   #app,.page{min-height:0!important}
   .page{animation:none}
   .container{max-width:none;padding:0}
