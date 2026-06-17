@@ -14,7 +14,7 @@ html,body{min-height:100vh;background:#EAF4FB;font-family:'Barlow',system-ui,san
 body.text-lg .container{zoom:1.2;max-width:767px}
 
 /* ---------- Welcome overlay ---------- */
-.welcome-overlay{position:fixed;inset:0;z-index:100;background:#EAF4FB;display:flex;align-items:center;justify-content:center;cursor:pointer;transition:opacity .4s ease,visibility .4s ease}
+.welcome-overlay{position:fixed;inset:0;z-index:100;background:#EAF4FB;display:flex;align-items:center;justify-content:center;transition:opacity .4s ease,visibility .4s ease}
 .welcome-overlay.dismissed{opacity:0;visibility:hidden;pointer-events:none}
 .welcome-inner{text-align:center;max-width:540px;padding:32px;animation:fadeIn .6s ease both}
 .welcome-logo{margin:0 auto 28px}
@@ -587,8 +587,7 @@ function flash(msg){ const f=document.createElement('div'); f.textContent=msg; f
 // =====================================================================
 document.getElementById('welcome-logo').innerHTML=STORY_LOGO_SVG;
 function dismissWelcome(){ const ov=document.getElementById('welcome-overlay'); ov.classList.add('dismissed'); try{getCtx();}catch(e){} playAdvance(); render(); }
-document.getElementById('welcome-btn').addEventListener('click',(e)=>{ e.stopPropagation(); dismissWelcome(); });
-document.getElementById('welcome-overlay').addEventListener('click',dismissWelcome);
+document.getElementById('welcome-btn').addEventListener('click',dismissWelcome);
 render();
 </script>
 </body>
