@@ -1,0 +1,594 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width,initial-scale=1.0"/>
+<title>The Mentoring Toolkit | Story Learning &amp; Development</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"/>
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
+<link href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;500;600;700&family=Barlow+Condensed:ital,wght@0,700;0,800;1,800&display=swap" rel="stylesheet"/>
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+html,body{min-height:100vh;background:#EAF4FB;font-family:'Barlow',system-ui,sans-serif;color:#333}
+#app{min-height:100vh}
+body.text-lg{font-size:118%}
+
+/* ---------- Welcome overlay ---------- */
+.welcome-overlay{position:fixed;inset:0;z-index:100;background:#EAF4FB;display:flex;align-items:center;justify-content:center;cursor:pointer;transition:opacity .4s ease,visibility .4s ease}
+.welcome-overlay.dismissed{opacity:0;visibility:hidden;pointer-events:none}
+.welcome-inner{text-align:center;max-width:540px;padding:32px;animation:fadeIn .6s ease both}
+.welcome-logo{margin:0 auto 28px}
+.welcome-logo svg{height:44px;width:auto}
+.welcome-title{font-family:'Barlow Condensed','Arial Narrow',sans-serif;font-size:54px;font-weight:800;color:#004B86;letter-spacing:-.02em;line-height:1.05}
+.welcome-sub{color:#666;font-size:16px;line-height:1.7;margin-top:16px}
+.welcome-btn{display:inline-flex;align-items:center;gap:10px;margin-top:28px;background:#0061AD;color:white;border:none;border-radius:24px;padding:14px 32px;font-family:'Barlow',sans-serif;font-weight:700;font-size:16px;cursor:pointer;box-shadow:0 8px 28px rgba(0,97,173,.25);transition:transform .15s ease,box-shadow .15s ease}
+.welcome-btn:hover{transform:translateY(-2px);box-shadow:0 12px 36px rgba(0,97,173,.35)}
+.welcome-btn:active{transform:scale(.97)}
+.welcome-pulse{width:10px;height:10px;border-radius:50%;background:rgba(255,255,255,.8);animation:pulse 1.8s ease-in-out infinite}
+@keyframes pulse{0%,100%{opacity:.4;transform:scale(.8)}50%{opacity:1;transform:scale(1.2)}}
+@keyframes fadeIn{from{opacity:0}to{opacity:1}}
+
+/* ---------- Page transitions ---------- */
+.page{min-height:100vh;animation:pageIn .32s ease both}
+@keyframes pageIn{from{opacity:0;transform:translateX(22px)}to{opacity:1;transform:translateX(0)}}
+
+/* ---------- Header ---------- */
+.header{display:flex;align-items:center;justify-content:space-between;padding:14px 32px;flex-wrap:wrap;gap:12px}
+.header-left{display:flex;align-items:center;gap:16px}
+.divider{width:1px;height:28px;background:#c8d8e8}
+.tag{font-size:12px;font-weight:600;color:#8fa0b0;letter-spacing:.2em;text-transform:uppercase}
+.logo{display:inline-flex;align-items:center;justify-content:center;height:40px}
+.logo svg{height:36px;width:auto}
+.header-right{display:flex;align-items:center;gap:10px}
+.back-btn{display:inline-flex;align-items:center;gap:8px;background:white;color:#0061AD;border:1.5px solid #d1e3f3;border-radius:20px;padding:8px 16px;font-family:'Barlow',sans-serif;font-weight:600;font-size:13px;cursor:pointer;transition:all .2s ease}
+.back-btn:hover{background:#f0f7fd;border-color:#0061AD}
+.icon-btn{display:inline-flex;align-items:center;gap:6px;background:white;color:#0061AD;border:1.5px solid #d1e3f3;border-radius:20px;padding:8px 12px;font-family:'Barlow',sans-serif;font-weight:600;font-size:12.5px;cursor:pointer;transition:all .2s ease}
+.icon-btn:hover{background:#f0f7fd;border-color:#0061AD}
+.icon-btn.muted,.icon-btn.active{background:#e8f2fb;border-color:#0061AD}
+.icon-btn svg{width:15px;height:15px}
+
+/* ---------- Container ---------- */
+.container{max-width:920px;margin:0 auto;padding:8px 32px 72px}
+.title-block{text-align:center;margin:24px auto 8px;max-width:760px}
+.title{font-family:'Barlow Condensed','Arial Narrow',sans-serif;font-size:46px;font-weight:800;color:#004B86;letter-spacing:-.02em;line-height:1.1}
+.subtitle{color:#666;font-size:16px;line-height:1.7;margin-top:14px}
+
+/* ---------- Home path cards ---------- */
+.intro-prompt{font-family:'Barlow Condensed',sans-serif;font-size:13px;font-weight:800;color:#8fa0b0;letter-spacing:.22em;text-transform:uppercase;margin:30px 0 4px;text-align:center}
+.path-cards{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-top:18px}
+@media(max-width:760px){.path-cards{grid-template-columns:1fr}}
+.path-card{text-align:left;background:white;border:2px solid #e3edf6;border-radius:22px;padding:26px 24px;cursor:pointer;transition:all .22s ease;font-family:'Barlow',sans-serif;width:100%;display:flex;flex-direction:column;gap:10px;color:inherit;box-shadow:0 6px 24px rgba(0,97,173,.06)}
+.path-card:hover{transform:translateY(-4px);box-shadow:0 14px 34px rgba(0,97,173,.13)}
+.path-card.before:hover{border-color:#0061AD}
+.path-card.during:hover{border-color:#009FA0}
+.path-card.after:hover{border-color:#1A3A5C}
+.path-step{font-family:'Barlow Condensed',sans-serif;font-size:12px;font-weight:800;letter-spacing:.2em;text-transform:uppercase;color:#8fa0b0}
+.path-icon{width:48px;height:48px;border-radius:50%;background:#e8f2fb;color:#0061AD;display:flex;align-items:center;justify-content:center}
+.path-icon svg{width:24px;height:24px}
+.path-card.during .path-icon{color:#017A80;background:#dff4f4}
+.path-card.after .path-icon{color:#1A3A5C;background:#e4e9f0}
+.path-title{font-family:'Barlow Condensed',sans-serif;font-size:24px;font-weight:800;color:#1A3A5C;line-height:1.1;letter-spacing:-.005em}
+.path-desc{color:#555;font-size:14px;line-height:1.65;flex:1}
+.path-cta{font-size:14px;font-weight:700;color:#0061AD;margin-top:4px}
+.path-card.during .path-cta{color:#017A80}
+.path-card.after .path-cta{color:#1A3A5C}
+.home-foot{text-align:center;color:#8fa0b0;font-size:13px;margin-top:34px;line-height:1.7}
+
+/* ---------- Tool card ---------- */
+.tool-head{text-align:center;max-width:680px;margin:18px auto 26px}
+.tool-eyebrow{font-family:'Barlow Condensed',sans-serif;font-size:13px;font-weight:800;letter-spacing:.22em;text-transform:uppercase;color:#009FA0;margin-bottom:8px}
+.tool-eyebrow.before{color:#0061AD}.tool-eyebrow.after{color:#1A3A5C}
+.tool-title{font-family:'Barlow Condensed','Arial Narrow',sans-serif;font-size:40px;font-weight:800;color:#004B86;line-height:1.1;letter-spacing:-.01em}
+.tool-sub{color:#666;font-size:15.5px;line-height:1.7;margin-top:12px}
+
+.card{background:white;border-radius:24px;padding:32px 30px;box-shadow:0 6px 24px rgba(0,97,173,.07);margin-bottom:20px}
+.field{margin-bottom:22px}
+.field:last-child{margin-bottom:0}
+.field-label{font-family:'Barlow Condensed',sans-serif;font-weight:800;color:#1A3A5C;font-size:18px;letter-spacing:-.005em;margin-bottom:4px}
+.field-hint{color:#7a8a99;font-size:13.5px;line-height:1.55;margin-bottom:10px;font-style:italic}
+input[type=text],textarea,select{width:100%;font-family:'Barlow',sans-serif;font-size:15.5px;color:#2a3a4a;background:#f6fafd;border:2px solid #e3edf6;border-radius:14px;padding:13px 16px;transition:all .18s ease;resize:vertical}
+textarea{min-height:74px;line-height:1.6}
+input[type=text]:focus,textarea:focus,select:focus{outline:none;border-color:#0061AD;background:#eef6fc}
+
+/* Chip toggles */
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{font-family:'Barlow',sans-serif;font-size:14px;font-weight:600;color:#2a3a4a;background:#f6fafd;border:2px solid #e3edf6;border-radius:14px;padding:10px 16px;cursor:pointer;transition:all .18s ease}
+.chip:hover{border-color:#9bc6e6}
+.chip.selected{border-color:#0061AD;background:#e8f2fb;color:#004B86}
+.chip.red.selected{border-color:#d23b2f;background:#fbe9e7;color:#a82a20}
+.chip.yellow.selected{border-color:#e0a400;background:#fdf6e3;color:#9a7400}
+.chip.green.selected{border-color:#3a9d5d;background:#e9f6ee;color:#27713f}
+.chip.blue.selected{border-color:#0061AD;background:#e8f2fb;color:#004B86}
+
+/* Hat-check confirm toggle */
+.hatcheck{display:flex;align-items:center;gap:14px;background:#f6fafd;border:2px solid #e3edf6;border-radius:16px;padding:15px 18px;cursor:pointer;transition:all .18s ease;font-family:'Barlow',sans-serif}
+.hatcheck:hover{border-color:#f6b27a}
+.hatcheck:focus-visible{outline:none;border-color:#fa6b02;box-shadow:0 0 0 3px rgba(250,107,2,.18)}
+.hatcheck.on{border-color:#fa6b02;background:#fff4ea}
+.hatcheck .hat-box{flex-shrink:0;width:26px;height:26px;border-radius:8px;border:2px solid #c3d4e3;background:white;display:flex;align-items:center;justify-content:center;transition:all .18s ease}
+.hatcheck.on .hat-box{background:#fa6b02;border-color:#fa6b02}
+.hatcheck .hat-box svg{width:15px;height:15px;opacity:0;transform:scale(.5);transition:all .18s ease}
+.hatcheck.on .hat-box svg{opacity:1;transform:scale(1)}
+.hatcheck .hat-text{font-size:15px;line-height:1.5;color:#3a4a5a;font-weight:600}
+.hatcheck.on .hat-text{color:#c04e00}
+
+/* Buttons */
+.btn-row{display:flex;flex-wrap:wrap;gap:12px;margin-top:8px}
+.btn{display:inline-flex;align-items:center;gap:8px;border-radius:24px;padding:13px 26px;font-family:'Barlow',sans-serif;font-weight:700;font-size:15px;cursor:pointer;transition:all .2s ease;border:1.5px solid #d1e3f3;background:white;color:#0061AD}
+.btn:hover{background:#f0f7fd;border-color:#0061AD}
+.btn.primary{background:#0061AD;color:white;border-color:#0061AD;box-shadow:0 6px 18px rgba(0,97,173,.2)}
+.btn.primary:hover{background:#004B86;transform:translateY(-1px);box-shadow:0 8px 24px rgba(0,97,173,.3)}
+.btn.teal{background:#009FA0;border-color:#009FA0;color:white;box-shadow:0 6px 18px rgba(0,159,160,.2)}
+.btn.teal:hover{background:#017A80}
+.btn svg{width:16px;height:16px}
+
+/* During: stage tabs */
+.tabs{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:18px;justify-content:center}
+.tab{font-family:'Barlow Condensed',sans-serif;font-weight:800;font-size:15px;letter-spacing:.02em;text-transform:uppercase;color:#5a6b7a;background:white;border:2px solid #e3edf6;border-radius:16px;padding:11px 18px;cursor:pointer;transition:all .18s ease;display:flex;align-items:center;gap:9px}
+.tab .tab-num{width:22px;height:22px;border-radius:50%;background:#eef3f8;color:#5a6b7a;font-size:13px;display:flex;align-items:center;justify-content:center;font-weight:800}
+.tab:hover{border-color:#9bc6e6}
+.tab.active{border-color:#009FA0;background:#e6f5f5;color:#017A80}
+.tab.active .tab-num{background:#009FA0;color:white}
+
+.stage-card{background:white;border-radius:24px;padding:30px 30px;box-shadow:0 6px 24px rgba(0,97,173,.07);animation:fadeIn .3s ease both}
+.stage-name{font-family:'Barlow Condensed','Arial Narrow',sans-serif;font-size:30px;font-weight:800;color:#1A3A5C;line-height:1.1}
+.stage-lede{color:#555;font-size:15px;line-height:1.7;margin:10px 0 22px}
+.block-label{font-family:'Barlow Condensed',sans-serif;font-size:12.5px;font-weight:800;letter-spacing:.16em;text-transform:uppercase;color:#009FA0;margin:22px 0 10px}
+.reminders{list-style:none;display:flex;flex-direction:column;gap:9px}
+.reminders li{position:relative;padding-left:28px;color:#3a4a5a;font-size:15px;line-height:1.6}
+.reminders li::before{content:'';position:absolute;left:4px;top:8px;width:8px;height:8px;border-radius:50%;background:#009FA0}
+.stems{display:flex;flex-direction:column;gap:8px}
+.stem{background:#f6fafd;border:1px solid #e3edf6;border-radius:14px;padding:13px 16px;color:#2a3a4a;font-size:15px;line-height:1.5;font-style:italic}
+.stem strong{font-style:normal;color:#017A80}
+
+.style-bar{background:#f6fafd;border:1px solid #e3edf6;border-radius:16px;padding:16px 18px;margin-bottom:18px}
+.style-bar-label{font-family:'Barlow Condensed',sans-serif;font-size:12.5px;font-weight:800;letter-spacing:.14em;text-transform:uppercase;color:#8fa0b0;margin-bottom:10px}
+.style-tip{margin-top:12px;font-size:14.5px;line-height:1.6;color:#3a4a5a;display:none}
+.style-tip.show{display:block;animation:fadeIn .25s ease both}
+.style-tip strong{color:#1A3A5C}
+
+/* Result / summary card */
+.summary{background:linear-gradient(135deg,#0061AD 0%,#1A3A5C 100%);border-radius:24px;padding:34px 32px;color:white;box-shadow:0 12px 36px rgba(0,97,173,.18);margin-bottom:20px}
+.summary.after{background:linear-gradient(135deg,#1A3A5C 0%,#0A1A2C 100%)}
+.summary h2{font-family:'Barlow Condensed','Arial Narrow',sans-serif;font-size:30px;font-weight:800;line-height:1.1;margin-bottom:4px}
+.summary .sum-sub{opacity:.85;font-size:14.5px;line-height:1.6;margin-bottom:20px}
+.sum-item{padding:14px 0;border-top:1px solid rgba(255,255,255,.18)}
+.sum-item:first-of-type{border-top:none}
+.sum-q{font-family:'Barlow Condensed',sans-serif;font-weight:800;letter-spacing:.04em;text-transform:uppercase;font-size:12.5px;opacity:.8;margin-bottom:4px}
+.sum-a{font-size:15.5px;line-height:1.6}
+.sum-pills{display:flex;flex-wrap:wrap;gap:8px;margin-top:6px}
+.sum-pill{background:rgba(255,255,255,.16);border-radius:12px;padding:6px 12px;font-size:13.5px;font-weight:600}
+.sum-followup{background:rgba(250,107,2,.18);border:1px solid rgba(250,107,2,.55);border-radius:14px;padding:14px 16px;margin:14px 0 4px}
+.sum-followup .fu-label{font-family:'Barlow Condensed',sans-serif;font-weight:800;letter-spacing:.06em;text-transform:uppercase;font-size:12.5px;color:#ffd9b3;margin-bottom:6px;display:flex;align-items:center;gap:7px}
+.sum-followup .fu-body{font-size:15.5px;line-height:1.6;color:#fff;white-space:pre-wrap}
+
+.tipbox{background:#fff7ed;border:1px solid #f8d9b0;border-radius:16px;padding:16px 18px;margin-bottom:12px;display:flex;gap:12px}
+.tipbox .tip-dot{flex-shrink:0;width:26px;height:26px;border-radius:50%;background:#fa6b02;color:white;display:flex;align-items:center;justify-content:center;font-weight:800;font-size:15px}
+.tipbox .tip-text{color:#7a4a14;font-size:14.5px;line-height:1.6}
+.tipbox .tip-text strong{color:#5a3408}
+
+.signpost{background:#f6fafd;border:1px solid #e3edf6;border-radius:16px;padding:18px 20px;color:#3a4a5a;font-size:14.5px;line-height:1.7}
+.signpost strong{color:#1A3A5C}
+
+.foot-note{text-align:center;color:#8fa0b0;font-size:12.5px;line-height:1.7;margin-top:26px;max-width:680px;margin-left:auto;margin-right:auto}
+
+@media print{
+  @page{margin:14mm}
+  /* Print only the result. Hide the input form, headings and chrome. */
+  .welcome-overlay,.header,.tabs,.btn-row,.home-foot,.foot-note,.no-print,.tool-head,.card,.style-bar{display:none!important}
+  html,body{background:white}
+  body.text-lg{font-size:100%}
+  #app,.page{min-height:0!important}
+  .page{animation:none}
+  .container{max-width:none;padding:0}
+
+  /* Summary becomes a clean white card, not a full-page colour block */
+  .summary,.summary.after{background:white!important;color:#1A3A5C;box-shadow:none;border:1.5px solid #cfe0f0;border-radius:12px;padding:0 22px 18px;margin:0}
+  .summary h2{background:#0061AD!important;color:#fff;-webkit-print-color-adjust:exact;print-color-adjust:exact;margin:0 -22px 0;padding:13px 22px;border-radius:11px 11px 0 0;font-size:25px}
+  .summary .sum-sub{color:#5a6b7a;opacity:1;margin:13px 0 2px}
+  .sum-item{border-top:1px solid #e6eef6;padding:11px 0;break-inside:avoid}
+  .sum-q{color:#0061AD;opacity:1}
+  .sum-a{color:#2a3a4a}
+
+  /* Small solid colour blocks where they earn their place */
+  .sum-followup{background:#fff4ea!important;border:1px solid #fa6b02;border-left:5px solid #fa6b02;-webkit-print-color-adjust:exact;print-color-adjust:exact;margin:12px 0 2px;padding:11px 14px;break-inside:avoid}
+  .sum-followup .fu-label{color:#c04e00}
+  .sum-followup .fu-body{color:#5a3408}
+  .sum-pill{background:#0061AD!important;color:#fff!important;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+
+  /* After-tool result blocks, kept tidy and unbroken */
+  .tipbox{background:#fff7ed!important;border:1px solid #f8d9b0;-webkit-print-color-adjust:exact;print-color-adjust:exact;break-inside:avoid;margin-bottom:10px}
+  .tipbox .tip-dot{background:#fa6b02!important;color:#fff!important;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+  .signpost{background:white;border:1px solid #e3edf6;break-inside:avoid}
+  .stage-card{box-shadow:none;break-inside:avoid}
+}
+
+@media(max-width:680px){
+  .container{padding:8px 18px 56px}
+  .title{font-size:38px}.tool-title{font-size:32px}
+  .card,.stage-card{padding:24px 20px}
+}
+</style>
+</head>
+<body>
+
+<div class="welcome-overlay" id="welcome-overlay">
+  <div class="welcome-inner">
+    <div class="welcome-logo" id="welcome-logo"></div>
+    <h1 class="welcome-title">The Mentoring Toolkit</h1>
+    <p class="welcome-sub">A practical companion for your mentoring conversations. Prepare before a session, stay grounded during it, and reflect afterwards. It backs up your Mentor Training and the Mentor Handbook.</p>
+    <button class="welcome-btn" id="welcome-btn"><span class="welcome-pulse"></span> Begin</button>
+  </div>
+</div>
+
+<div id="app"></div>
+
+<script>
+// =====================================================================
+//  STORY LOGO
+// =====================================================================
+const STORY_LOGO_SVG = '<svg viewBox="0 0 2081 472" xmlns="http://www.w3.org/2000/svg"><path fill="#0061AD" d="M1392,473C928,473,464.6,473,1.1,473C1.1,315.7,1.1,158.5,1.1,1.1C694.7,1.1,1388.3,1.1,2082,1.1C2082,158.4,2082,315.7,2082,473C1852.1,473,1622.3,473,1392,473M1552.1,236.6C1558.3,230.1,1565.3,224.2,1570.5,217C1587.8,192.6,1593.4,164.9,1588.7,135.6C1585,112.6,1574.7,92.8,1555.2,78.8C1537.1,65.8,1516.2,62.3,1494.8,62.2C1430.1,61.9,1365.4,62.1,1300.8,62.1C1299,62.1,1297.2,62.1,1295.6,62.1C1271,177.8,1246.7,292.7,1222.2,408C1257.2,408,1291.8,408,1326.5,407.9C1327.6,407.9,1329.5,406,1329.8,404.8C1332.7,392,1335.3,379.2,1338,366.4C1344.7,334.3,1351.3,302.2,1358.2,270.2C1358.4,269,1360.2,267.3,1361.3,267.2C1374.9,266.4,1386.8,269.8,1394.3,282.2C1398.8,289.6,1403.4,297,1406.8,304.8C1420.9,337.5,1434.6,370.4,1448.2,403.2C1449.7,406.7,1451.2,408.1,1455.3,408.1C1489.5,407.9,1523.6,408,1557.8,408C1559.4,408,1561,408,1563.4,408C1555.7,389.3,1548.5,371.1,1540.8,353.3C1529.2,326.6,1516.8,300.3,1498.9,277.2C1495,272.1,1490.5,267.6,1486.1,262.5C1510,258.5,1532.4,252,1552.1,236.6M1064.4,404.9C1103,392.3,1134.2,369.2,1158.9,337.3C1180.5,309.4,1193.6,277.7,1200.1,243C1206.2,210.3,1206,177.8,1194.8,146.2C1179.7,103.6,1151,74.7,1106.8,62.9C1073.5,54.1,1039.6,54.6,1005.8,59.9C960.6,67,923.1,88.7,894.3,123.8C850.5,177.1,833.9,238.8,845.4,306.8C852.4,348.4,876,378.9,914.6,397.1C945.4,411.6,978.2,415,1011.7,413.6C1029.3,412.8,1046.7,410.6,1064.4,404.9M373.3,145.4C374.8,151.2,376.4,157.1,378,163.4C410.7,161.7,443.8,159.9,477.3,158.1C476.4,152.6,475.8,148,474.9,143.5C470.7,122.5,461.7,103.9,445.4,89.4C427.4,73.4,405.6,65.5,382.3,61.1C358.7,56.5,334.8,55.7,310.8,57C286.9,58.4,263.9,63.4,242.4,74.3C200.5,95.6,179.7,138,189.1,183.4C193.8,206.7,208.6,222.5,227.9,234.8C251,249.4,276.6,258.6,302.1,268C315.5,272.9,329.2,277.1,340.8,285.7C347.1,290.4,351.9,296.2,353,304.3C354.9,317.9,348,330.6,334.8,337.9C320.9,345.6,305.9,346.3,290.7,344.9C268.5,342.7,254.3,330.2,249.5,308.6C247.9,301.6,247.7,294.2,246.8,286.6C213.7,288.8,180.6,291,146.2,293.3C147.2,303.9,147.2,314.2,149.2,324.2C154.7,351.6,168.1,374.4,191.7,390.2C215.1,405.8,241.9,410.5,269.1,412.8C293.2,414.9,317.3,414.3,341.3,411.1C371,407.1,397.5,396.4,419.1,375.5C450.7,345,461.4,308.4,448.8,266C442,242.9,425.6,227,405.9,214.2C382.8,199.3,357.1,190,331.7,179.9C319.9,175.2,308.3,169.6,297.4,163.2C289.3,158.5,285.1,150.7,287.9,140.7C290.5,131.2,297.1,125.5,305.8,122C315.1,118.4,324.9,118.1,334.7,119C352.2,120.5,365.8,127.8,373.3,145.4M1696.5,408C1722.3,408,1748.2,408,1774,408.1C1777.1,408.1,1778.5,407.5,1779.2,403.9C1786.3,369.2,1793.5,334.6,1801.2,300C1803.4,289.6,1803.3,278.3,1811.6,270C1813.5,268.1,1815,265.8,1816.6,263.7C1864.7,201.5,1912.9,139.3,1961,77.1C1964.7,72.4,1968.3,67.5,1972.1,62.5C1971.2,62.2,1970.9,62.1,1970.6,62.1C1931.4,62.1,1892.3,62,1853.1,62.2C1851.4,62.2,1849.1,63.6,1848,65.1C1824.1,99.1,1800.4,133.1,1776.6,167.2C1771.4,174.7,1766.1,182.2,1760.5,190.1C1759.4,187.7,1758.6,186,1757.9,184.4C1741.6,144.9,1725.2,105.5,1709,66.1C1707.7,62.9,1706.1,62,1702.8,62C1668.3,62.1,1633.8,62.1,1599.3,62.1C1598.2,62.1,1597.1,62.2,1595.7,62.3C1596.2,63.6,1596.5,64.5,1596.9,65.4C1609.5,91.2,1622.2,117.1,1634.8,143C1655.6,185.5,1676.4,228.1,1697.1,270.7C1698.1,272.8,1699,275.5,1698.5,277.7C1690.9,313.8,1683.1,349.9,1675.3,386C1673.8,393.2,1672.4,400.4,1670.9,408C1679.5,408,1687.5,408,1696.5,408M829.5,62.1C810,62.1,790.5,62.1,771,62.1C693.4,62.1,615.7,62.1,538.1,62C534.5,62,532.6,62.3,531.8,66.7C529,81.8,525.5,96.8,522.3,111.9C519.9,123.5,517.5,135.1,515.1,147.1C551,147.1,586.4,147.1,622.3,147.1C612.9,191,603.4,234.3,594.1,277.7C584.8,321,575.6,364.3,566.3,408C601.3,408,636,408,670.6,407.8C671.8,407.8,673.6,405.7,673.9,404.3C681.3,371.2,688.6,338,695.7,304.9C704.9,262.7,713.9,220.4,723,178.2C725.2,167.8,727.6,157.5,730,147C767.4,147,804.5,147,842,147C848,118.6,853.9,90.5,859.9,62.1C849.8,62.1,840.2,62.1,829.5,62.1z"/><path fill="#FEFFFF" d="M1402.5,202.9C1417.4,202.2,1432.4,202.2,1447.3,200.8C1461.3,199.5,1473.4,193.2,1481.9,181.6C1493.4,165.6,1493.9,136.1,1463,133.4C1438.2,131.3,1413.1,132,1387.9,131.5C1382.8,155.6,1377.8,179,1372.7,202.9C1382.6,202.9,1392.1,202.9,1402.5,202.9z"/><path fill="#FEFFFF" d="M978.7,330C1007.1,341.4,1038.2,334,1058.6,311.4C1075.1,293.2,1084.6,271.5,1091,248.3C1096.6,227.8,1101.2,207.1,1098.1,185.5C1093.8,155.3,1071,135.2,1040.5,135C1014,134.8,993.9,146.9,979.2,167.9C956.5,200.4,947.1,237.3,946.8,276.3C946.6,299.5,956.3,318.5,978.7,330z"/><path fill="#0161AD" d="M1402,202.9C1392.1,202.9,1382.6,202.9,1372.7,202.9C1377.8,179,1382.8,155.6,1387.9,131.5C1413.1,132,1438.2,131.3,1463,133.4C1493.9,136.1,1493.4,165.6,1481.9,181.6C1473.4,193.2,1461.3,199.5,1447.3,200.8C1432.4,202.2,1417.4,202.2,1402,202.9z"/><path fill="#0161AD" d="M978.4,329.8C956.3,318.5,946.6,299.5,946.8,276.3C947.1,237.3,956.5,200.4,979.2,167.9C993.9,146.9,1014,134.8,1040.5,135C1071,135.2,1093.8,155.3,1098.1,185.5C1101.2,207.1,1096.6,227.8,1091,248.3C1084.6,271.5,1075.1,293.2,1058.6,311.4C1038.2,334,1007.1,341.4,978.4,329.8z"/></svg>';
+
+// =====================================================================
+//  ICONS
+// =====================================================================
+const ICON_BEFORE = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 5H7a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V7a2 2 0 0 0-2-2h-2"/><rect x="9" y="3" width="6" height="4" rx="1"/><path d="m9 14 2 2 4-4"/></svg>';
+const ICON_DURING = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/></svg>';
+const ICON_AFTER = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/><path d="M3 3v5h5"/><path d="m9 12 2 2 4-4"/></svg>';
+const ICON_COPY = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>';
+const ICON_PRINT = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 6 2 18 2 18 9"/><path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/><rect x="6" y="14" width="12" height="8"/></svg>';
+const ICON_HOME = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="m3 9 9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg>';
+const ICON_CHECK = '<svg viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>';
+const ICON_FOLLOWUP = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" style="width:14px;height:14px"><polyline points="9 11 12 14 22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg>';
+const AUDIO_ON_ICON = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M15.54 8.46a5 5 0 0 1 0 7.07"/><path d="M19.07 4.93a10 10 0 0 1 0 14.14"/></svg>';
+const AUDIO_OFF_ICON = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><line x1="23" y1="9" x2="17" y2="15"/><line x1="17" y1="9" x2="23" y2="15"/></svg>';
+
+// =====================================================================
+//  AUDIO (in-memory; reused from the Mentor or Coach tool)
+// =====================================================================
+let audioCtx=null, audioEnabled=true, largeText=false;
+function getCtx(){ if(!audioCtx) audioCtx=new (window.AudioContext||window.webkitAudioContext)(); if(audioCtx.state==='suspended') audioCtx.resume(); return audioCtx; }
+document.addEventListener('click', function initAudio(){ try{getCtx();}catch(e){} document.removeEventListener('click',initAudio); }, {once:true});
+function tone(f1,f2,dur,vol){ if(!audioEnabled) return; try{ const ctx=getCtx(),now=ctx.currentTime; const seq=f2?[{f:f1,d:0},{f:f2,d:.07}]:[{f:f1,d:0}]; seq.forEach(({f,d})=>{ const o=ctx.createOscillator(),g=ctx.createGain(); o.type='sine'; o.frequency.value=f; g.gain.setValueAtTime(0,now+d); g.gain.linearRampToValueAtTime(vol,now+d+.01); g.gain.exponentialRampToValueAtTime(.0001,now+d+dur); o.connect(g); g.connect(ctx.destination); o.start(now+d); o.stop(now+d+dur+.05); }); }catch(e){} }
+function playClick(){ tone(880,null,.09,.012); }
+function playAdvance(){ tone(523.25,783.99,.5,.02); }
+function playReturn(){ tone(783.99,523.25,.55,.022); }
+function playReveal(){ if(!audioEnabled) return; try{ const ctx=getCtx(),now=ctx.currentTime; [{f:523.25,d:0},{f:659.25,d:.06},{f:783.99,d:.12}].forEach(({f,d})=>{ const o=ctx.createOscillator(),g=ctx.createGain(); o.type='sine'; o.frequency.value=f; g.gain.setValueAtTime(0,now+d); g.gain.linearRampToValueAtTime(.018,now+d+.04); g.gain.exponentialRampToValueAtTime(.0001,now+d+1); o.connect(g); g.connect(ctx.destination); o.start(now+d); o.stop(now+d+1.1); }); }catch(e){} }
+
+function toggleAudio(){ audioEnabled=!audioEnabled; const b=document.getElementById('audio-toggle'); if(b){ b.innerHTML=audioEnabled?AUDIO_ON_ICON:AUDIO_OFF_ICON; b.classList.toggle('muted',!audioEnabled);} if(audioEnabled) playClick(); }
+function toggleLargeText(){ largeText=!largeText; document.body.classList.toggle('text-lg',largeText); const b=document.getElementById('magnify-btn'); if(b) b.classList.toggle('active',largeText); playClick(); }
+
+// =====================================================================
+//  CONTENT  (all drawn from the Mentor Handbook)
+// =====================================================================
+const COLOURS = {
+  red:    { name:'Fiery Red',      tip:'Be concise and get to the point. Do not be afraid to challenge.' },
+  yellow: { name:'Sunshine Yellow',tip:'Be engaging and flexible. Explore the options together and involve them.' },
+  green:  { name:'Earth Green',    tip:'Consider their feelings, show genuine interest, be warm, and share a little of yourself.' },
+  blue:   { name:'Cool Blue',      tip:'Be factual and well prepared. Answer their questions and give them time to consider.' }
+};
+
+const STAGES = [
+  {
+    key:'listen', name:'Listen first',
+    lede:'Properly listen, rather than waiting for your turn to speak. Let the mentee lay the whole picture out before you do anything with it. Most mentoring problems trace back to solving before really hearing.',
+    reminders:[
+      'Let them finish. Resist framing your reply while they are still talking.',
+      'Leave a silence after they stop. The thinking often happens in the pause.',
+      'Reflect back what you heard before you respond, to check you have it right.',
+      'Notice the tone and the hesitations, not just the words. Listen for what is not being said.'
+    ],
+    stems:[
+      ['So what I am picking up is', ', have I got that right?'],
+      ['When you say that', ', what do you mean exactly?'],
+      ['Tell me more about', ' the part that is really bothering you.']
+    ]
+  },
+  {
+    key:'ask', name:'Ask before telling',
+    lede:'Hold your instinct to share long enough to ask what the mentee thinks first. They may already have the answer. If they do, asking lets them realise it for themselves, which is worth far more than being told. Use these to ask before you tell, not to turn the session into coaching.',
+    blocks:[
+      { label:'Open it up', items:[
+        'What do you make of it?',
+        'What have you tried, or considered trying?',
+        'What options can you see?',
+        'If it went well, what would that look like?'
+      ]},
+      { label:'Test it kindly (challenge)', items:[
+        'What makes you so sure of that?',
+        'What is the assumption underneath that?',
+        'What would you do if you could not do that?',
+        'What might someone who disagreed say?'
+      ]}
+    ]
+  },
+  {
+    key:'share', name:'Share as a story',
+    lede:'Only once they have done their own thinking. When you share, share it as your story, offered as one option to weigh rather than an instruction to follow.',
+    reminders:[
+      'Offer your experience as something to weigh up, not as the answer.',
+      'Keep it brief and relevant. One story, not your whole career.',
+      'Then check how it lands against their situation.'
+    ],
+    stems:[
+      ['When I was in a spot like that, what I did was', '\u2026'],
+      ['Something that worked for me was', '\u2026 though your situation may be different.'],
+      ['One way to look at it might be', '\u2026 does any of that fit?']
+    ]
+  },
+  {
+    key:'hand', name:'Hand it back',
+    lede:'The choice is theirs. Encouraging them to own the decision is what builds judgement and confidence for next time. Set an action that belongs to them, and follow it up.',
+    reminders:[
+      'Resist tidying the decision up for them.',
+      'Agree an action that is clearly theirs to carry.',
+      'Follow up next time on what they committed to.'
+    ],
+    stems:[
+      ['What feels like the right next step for', ' you?'],
+      ['What will you do before we next meet', '?'],
+      ['On a scale of one to ten, how ready do you feel', '? What would move it up by one?']
+    ]
+  }
+];
+
+// =====================================================================
+//  STATE + ROUTER
+// =====================================================================
+let state = { view:'home', stage:'listen', colour:null,
+  before:{ who:'', lastsession:'', onmind:'', listen:'', resist:'', hat:false, colour:null },
+  after:{ listen:null, ask:null, own:null, challenge:null, next:'' } };
+
+const app = () => document.getElementById('app');
+
+function go(view){ state.view=view; if(view==='home') playReturn(); else playAdvance(); render(); window.scrollTo(0,0); }
+
+function header(showBack){
+  const back = showBack ? '<button class="back-btn" id="home-btn">'+ICON_HOME+' Toolkit home</button>' : '';
+  return '<div class="header"><div class="header-left"><span class="logo">'+STORY_LOGO_SVG+'</span><span class="divider"></span><span class="tag">Mentoring Toolkit</span></div>'
+    + '<div class="header-right">'+back
+    + '<button class="icon-btn" id="magnify-btn" title="Larger text">'+'<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/><line x1="11" y1="8" x2="11" y2="14"/><line x1="8" y1="11" x2="14" y2="11"/></svg> Text</button>'
+    + '<button class="icon-btn'+(audioEnabled?'':' muted')+'" id="audio-toggle" title="Sound">'+(audioEnabled?AUDIO_ON_ICON:AUDIO_OFF_ICON)+'</button>'
+    + '</div></div>';
+}
+
+function wireHeader(){
+  const hb=document.getElementById('home-btn'); if(hb) hb.addEventListener('click',()=>go('home'));
+  const mb=document.getElementById('magnify-btn'); if(mb){ mb.classList.toggle('active',largeText); mb.addEventListener('click',toggleLargeText); }
+  const ab=document.getElementById('audio-toggle'); if(ab) ab.addEventListener('click',toggleAudio);
+}
+
+// =====================================================================
+//  RENDER
+// =====================================================================
+function render(){
+  if(state.view==='home') renderHome();
+  else if(state.view==='before') renderBefore();
+  else if(state.view==='during') renderDuring();
+  else if(state.view==='after') renderAfter();
+  wireHeader();
+}
+
+function renderHome(){
+  app().innerHTML = '<div class="page">'+header(false)
+    + '<div class="container">'
+    + '<div class="title-block"><h1 class="title">The Mentoring Toolkit</h1>'
+    + '<p class="subtitle">Three short tools that follow the rhythm of a mentoring session. Pick where you are right now.</p></div>'
+    + '<div class="intro-prompt">Where are you?</div>'
+    + '<div class="path-cards">'
+    + pathCard('before','Before','Prepare for a session','Get ready in two minutes. Clear your focus, check you are wearing the mentor hat, and decide what to listen for and what to hold back on.','Open the prep planner \u2192')
+    + pathCard('during','During','In the conversation','A live companion for the conversation itself. The four moves of a good mentoring session, with question prompts you can glance at as you go.','Open the conversation tool \u2192')
+    + pathCard('after','After','Reflect afterwards','A quick, honest look back. What went well, whose work it really was, and one thing to carry into next time.','Open the reflection \u2192')
+    + '</div>'
+    + '<p class="home-foot">Your answers stay in this browser. Nothing is sent or stored anywhere.<br>Aligned with Story&rsquo;s Mentoring &amp; Coaching Programme and the Mentor Handbook.</p>'
+    + '</div></div>';
+  document.querySelectorAll('.path-card').forEach(c=> c.addEventListener('click',()=>{ playClick(); go(c.dataset.view); }));
+}
+function pathCard(view,step,title,desc,cta){
+  const icon = view==='before'?ICON_BEFORE:view==='during'?ICON_DURING:ICON_AFTER;
+  return '<button class="path-card '+view+'" data-view="'+view+'">'
+    + '<div class="path-icon">'+icon+'</div>'
+    + '<div class="path-step">'+step+'</div>'
+    + '<div class="path-title">'+title+'</div>'
+    + '<div class="path-desc">'+desc+'</div>'
+    + '<div class="path-cta">'+cta+'</div></button>';
+}
+
+// ---------- BEFORE ----------
+function renderBefore(){
+  const b=state.before;
+  app().innerHTML='<div class="page">'+header(true)+'<div class="container">'
+    + '<div class="tool-head"><div class="tool-eyebrow before">Before &middot; Prepare</div>'
+    + '<h2 class="tool-title">Prepare for your session</h2>'
+    + '<p class="tool-sub">A couple of minutes here makes a real difference in the room. Jot down what you can, then build your prep card.</p></div>'
+    + '<div class="card">'
+    + field('Who are you meeting, and what is the focus this time?','A name or initials is fine, plus the focus for this session.','who','text',b.who)
+    + field('Last session: where did you get to, and what did your mentee commit to?','You will want to follow those actions up today. Following through on commitments is how mentees build judgement and momentum.','lastsession','textarea',b.lastsession)
+    + field('What do you think will be on their mind today?','Hold this lightly. The agenda belongs to your mentee, so this is just so you are not caught flat, not a plan for their session.','onmind','textarea',b.onmind)
+    + field('What is the one thing you most want to listen for?','Pick one. It keeps you listening first rather than solving.','listen','textarea',b.listen)
+    + field('What will you resist jumping straight in on?','Name where you will be tempted to give the answer, so you can hold back and ask first.','resist','textarea',b.resist)
+    + '<div class="field"><div class="field-label">A quick hat check</div>'
+    + '<div class="hatcheck'+(b.hat?' on':'')+'" id="hatcheck" role="checkbox" aria-checked="'+(b.hat?'true':'false')+'" tabindex="0"><span class="hat-box">'+ICON_CHECK+'</span><span class="hat-text">I am going in as a mentor, not their manager.</span></div></div>'
+    + '<div class="field"><div class="field-label">Their Insights colour energy <span style="font-weight:400;color:#8fa0b0;font-size:14px">(optional)</span></div>'
+    + '<div class="field-hint">If you know it, we will add a quick steer on adapting your style.</div>'
+    + colourChips(b.colour,'before')+'</div>'
+    + '<div class="btn-row no-print"><button class="btn primary" id="build-prep">Build my prep card</button></div>'
+    + '</div>'
+    + '<div id="prep-out"></div>'
+    + '</div></div>';
+
+  bindField('who','before'); bindField('lastsession','before'); bindField('onmind','before'); bindField('listen','before'); bindField('resist','before');
+  bindColourChips('before');
+  const hc=document.getElementById('hatcheck');
+  if(hc){ const toggleHat=()=>{ playClick(); state.before.hat=!state.before.hat; renderBefore(); };
+    hc.addEventListener('click',toggleHat);
+    hc.addEventListener('keydown',e=>{ if(e.key===' '||e.key==='Enter'){ e.preventDefault(); toggleHat(); } });
+  }
+  document.getElementById('build-prep').addEventListener('click',()=>{ playReveal(); buildPrep(); });
+  if(b._built) buildPrep(true);
+}
+
+function buildPrep(silent){
+  const b=state.before; b._built=true;
+  let items='';
+  if(b.who) items+=sumItem('Session focus',esc(b.who));
+  if(b.lastsession) items+='<div class="sum-followup"><div class="fu-label">'+ICON_FOLLOWUP+' Follow up on</div><div class="fu-body">'+esc(b.lastsession)+'</div></div>';
+  if(b.onmind) items+=sumItem('Likely on their mind',esc(b.onmind));
+  if(b.listen) items+=sumItem('I will listen for',esc(b.listen));
+  if(b.resist) items+=sumItem('I will hold back on',esc(b.resist));
+  if(b.hat) items+=sumItem('Hat check','Going in as a mentor, not their manager.');
+  if(b.colour) items+=sumItem('Adapting my style ('+COLOURS[b.colour].name+')',COLOURS[b.colour].tip);
+  items+=sumItem('The three things to get right','<div class="sum-pills"><span class="sum-pill">Listen first</span><span class="sum-pill">Ask before telling</span><span class="sum-pill">Share as a story</span></div>');
+  const out=document.getElementById('prep-out');
+  out.innerHTML='<div class="summary"><h2>Your prep card</h2><div class="sum-sub">A quick read just before you go in.</div>'+items+'</div>'
+    + '<div class="btn-row no-print"><button class="btn primary" id="copy-prep">'+ICON_COPY+' Copy</button>'
+    + '<button class="btn" id="print-prep">'+ICON_PRINT+' Print or save as PDF</button></div>';
+  document.getElementById('copy-prep').addEventListener('click',()=>copyText(prepText()));
+  document.getElementById('print-prep').addEventListener('click',()=>{ playClick(); window.print(); });
+  if(!silent) out.scrollIntoView({behavior:'smooth',block:'start'});
+}
+function prepText(){
+  const b=state.before; let t='MENTORING PREP CARD\n\n';
+  if(b.who) t+='Session focus: '+b.who+'\n';
+  if(b.lastsession) t+='\nFollow up on:\n'+b.lastsession+'\n';
+  if(b.onmind) t+='\nLikely on their mind: '+b.onmind+'\n';
+  if(b.listen) t+='I will listen for: '+b.listen+'\n';
+  if(b.resist) t+='I will hold back on: '+b.resist+'\n';
+  if(b.hat) t+='Hat check: Going in as a mentor, not their manager.\n';
+  if(b.colour) t+='Adapting my style ('+COLOURS[b.colour].name+'): '+COLOURS[b.colour].tip+'\n';
+  t+='\nThe three things: Listen first. Ask before telling. Share as a story.';
+  return t;
+}
+
+// ---------- DURING ----------
+function renderDuring(){
+  const tabs = STAGES.map((s,i)=>'<button class="tab'+(s.key===state.stage?' active':'')+'" data-stage="'+s.key+'"><span class="tab-num">'+(i+1)+'</span>'+s.name+'</button>').join('');
+  app().innerHTML='<div class="page">'+header(true)+'<div class="container">'
+    + '<div class="tool-head"><div class="tool-eyebrow">During &middot; In the conversation</div>'
+    + '<h2 class="tool-title">The conversation</h2>'
+    + '<p class="tool-sub">Four moves, in order. Glance at whichever one you need. The aim is to ask before you tell, not to turn the session into coaching.</p></div>'
+    + '<div class="style-bar no-print"><div class="style-bar-label">Adapt to their Insights colour energy (optional)</div>'
+    + colourChips(state.colour,'during')
+    + '<div class="style-tip'+(state.colour?' show':'')+'" id="style-tip">'+(state.colour?'<strong>'+COLOURS[state.colour].name+'.</strong> '+COLOURS[state.colour].tip:'')+'</div></div>'
+    + '<div class="tabs">'+tabs+'</div>'
+    + '<div id="stage-out"></div>'
+    + '<p class="foot-note">These are the three things great mentors do well, with a fourth move to close. The Mentor Handbook has more on giving feedback, challenging well and encouraging ownership.</p>'
+    + '</div></div>';
+  document.querySelectorAll('.tab').forEach(t=> t.addEventListener('click',()=>{ playClick(); state.stage=t.dataset.stage; render(); }));
+  bindColourChips('during');
+  renderStage();
+}
+function renderStage(){
+  const s=STAGES.find(x=>x.key===state.stage);
+  let html='<div class="stage-card"><div class="stage-name">'+s.name+'</div><div class="stage-lede">'+s.lede+'</div>';
+  if(s.reminders){ html+='<div class="block-label">Keep in mind</div><ul class="reminders">'+s.reminders.map(r=>'<li>'+r+'</li>').join('')+'</ul>'; }
+  if(s.blocks){ s.blocks.forEach(bl=>{ html+='<div class="block-label">'+bl.label+'</div><div class="stems">'+bl.items.map(q=>'<div class="stem">&ldquo;'+q+'&rdquo;</div>').join('')+'</div>'; }); }
+  if(s.stems){ html+='<div class="block-label">Try saying</div><div class="stems">'+s.stems.map(p=>'<div class="stem">&ldquo;'+p[0]+'<strong>&hellip;</strong>'+p[1]+'&rdquo;</div>').join('')+'</div>'; }
+  html+='</div>';
+  document.getElementById('stage-out').innerHTML=html;
+}
+
+// ---------- AFTER ----------
+const AFTER_Q=[
+  { key:'listen', q:'Did I listen first, before I started solving?', opts:[['yes','Yes, mostly'],['some','Some of the time'],['no','Not really']] },
+  { key:'ask', q:'Did I ask before I told?', opts:[['yes','Yes, mostly'],['some','A bit of both'],['no','I jumped in']] },
+  { key:'own', q:'Whose work was it, by the end?', opts:[['theirs','Mostly theirs'],['shared','A bit of both'],['mine','Mostly mine']] },
+  { key:'challenge', q:'Did I challenge as well as support?', opts:[['yes','Yes'],['some','A little'],['no','Not this time']] }
+];
+function renderAfter(){
+  const a=state.after;
+  let qs='';
+  AFTER_Q.forEach(item=>{
+    qs+='<div class="field"><div class="field-label">'+item.q+'</div><div class="chips" data-q="'+item.key+'">'
+      + item.opts.map(o=>'<button class="chip'+(a[item.key]===o[0]?' selected':'')+'" data-val="'+o[0]+'">'+o[1]+'</button>').join('')
+      + '</div></div>';
+  });
+  app().innerHTML='<div class="page">'+header(true)+'<div class="container">'
+    + '<div class="tool-head"><div class="tool-eyebrow after">After &middot; Reflect</div>'
+    + '<h2 class="tool-title">A look back</h2>'
+    + '<p class="tool-sub">Two honest minutes. No scorecard, just a nudge for next time.</p></div>'
+    + '<div class="card">'+qs
+    + field('One thing I will do differently next time','Specific beats vague. &ldquo;I will ask three questions before I share any advice&rdquo; is the kind of thing that sticks.','next','textarea',a.next)
+    + '<div class="btn-row no-print"><button class="btn primary" id="build-reflect">See my reflection</button></div>'
+    + '</div><div id="reflect-out"></div></div></div>';
+  document.querySelectorAll('.chips').forEach(group=>{
+    group.querySelectorAll('.chip').forEach(ch=> ch.addEventListener('click',()=>{ playClick(); state.after[group.dataset.q]=ch.dataset.val; renderAfter(); }));
+  });
+  bindField('next','after');
+  document.getElementById('build-reflect').addEventListener('click',()=>{ playReveal(); buildReflect(); });
+  if(a._built) buildReflect(true);
+}
+function buildReflect(silent){
+  const a=state.after; a._built=true;
+  const tips=[];
+  if(a.listen==='no'||a.listen==='some') tips.push(['Giving too much advice, too quickly is the most common pitfall.','Next time, try leaving a longer silence before you respond, and let them finish the whole picture first.']);
+  if(a.ask==='no') tips.push(['Reset to ask before telling.','Aim for a couple of questions before you share anything. They may already have the answer.']);
+  if(a.own==='mine') tips.push(['Watch for carrying too much of the load.','The agenda and the work belong to the mentee. Set an action that is clearly theirs and hand it back.']);
+  if(a.challenge==='no') tips.push(['Challenge is part of the role, not an optional extra.','A wise-friend question, even an uncomfortable one, helps them grow. Care enough to be honest.']);
+  let body='<div class="summary after"><h2>Your reflection</h2><div class="sum-sub">Honest beats tidy. This is just for you.</div>';
+  AFTER_Q.forEach(item=>{ if(a[item.key]){ const lbl=item.opts.find(o=>o[0]===a[item.key])[1]; body+=sumItem(item.q,lbl); } });
+  if(a.next) body+=sumItem('Next time I will',esc(a.next));
+  body+='</div>';
+  let tipHtml=tips.map(t=>'<div class="tipbox"><div class="tip-dot">!</div><div class="tip-text"><strong>'+t[0]+'</strong> '+t[1]+'</div></div>').join('');
+  if(!tips.length) tipHtml='<div class="signpost" style="margin-bottom:12px"><strong>Nicely done.</strong> That reads like a session where the mentee did the thinking and you helped them get there. Keep going.</div>';
+  const signpost='<div class="signpost"><strong>Anything tricky?</strong> You are never on your own. Your first call for anything that needs a steer is your People Partner. The Mentor Handbook covers the common pitfalls in more depth, and the mentor community of practice is there to share what is working.</div>';
+  const out=document.getElementById('reflect-out');
+  out.innerHTML=body+tipHtml+signpost
+    + '<div class="btn-row no-print" style="margin-top:16px"><button class="btn primary" id="copy-reflect">'+ICON_COPY+' Copy</button>'
+    + '<button class="btn" id="print-reflect">'+ICON_PRINT+' Print or save as PDF</button></div>';
+  document.getElementById('copy-reflect').addEventListener('click',()=>copyText(reflectText(tips)));
+  document.getElementById('print-reflect').addEventListener('click',()=>{ playClick(); window.print(); });
+  if(!silent) out.scrollIntoView({behavior:'smooth',block:'start'});
+}
+function reflectText(tips){
+  const a=state.after; let t='MENTORING REFLECTION\n\n';
+  AFTER_Q.forEach(item=>{ if(a[item.key]){ const lbl=item.opts.find(o=>o[0]===a[item.key])[1]; t+=item.q+' '+lbl+'\n'; } });
+  if(a.next) t+='\nNext time I will: '+a.next+'\n';
+  if(tips&&tips.length){ t+='\nWorth a look:\n'; tips.forEach(x=> t+='- '+x[0]+' '+x[1]+'\n'); }
+  return t;
+}
+
+// =====================================================================
+//  SHARED HELPERS
+// =====================================================================
+function field(label,hint,key,type,val){
+  const input = type==='textarea'
+    ? '<textarea id="f-'+key+'" placeholder="Type here\u2026">'+esc(val||'')+'</textarea>'
+    : '<input type="text" id="f-'+key+'" value="'+esc(val||'')+'" placeholder="Type here\u2026"/>';
+  return '<div class="field"><div class="field-label">'+label+'</div>'+(hint?'<div class="field-hint">'+hint+'</div>':'')+input+'</div>';
+}
+function bindField(key,group){ const el=document.getElementById('f-'+key); if(el) el.addEventListener('input',()=>{ state[group][key]=el.value; }); }
+function colourChips(sel,group){
+  return '<div class="chips" data-colour-group="'+group+'">'
+    + Object.keys(COLOURS).map(k=>'<button class="chip '+k+(sel===k?' selected':'')+'" data-colour="'+k+'">'+COLOURS[k].name+'</button>').join('')
+    + '</div>';
+}
+function bindColourChips(group){
+  const wrap=document.querySelector('.chips[data-colour-group="'+group+'"]'); if(!wrap) return;
+  wrap.querySelectorAll('.chip').forEach(ch=> ch.addEventListener('click',()=>{
+    playClick();
+    const val=ch.dataset.colour;
+    if(group==='before'){ state.before.colour = (state.before.colour===val?null:val); renderBefore(); }
+    else { state.colour = (state.colour===val?null:val); render(); }
+  }));
+}
+function sumItem(q,a){ return '<div class="sum-item"><div class="sum-q">'+q+'</div><div class="sum-a">'+a+'</div></div>'; }
+function esc(s){ return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;'); }
+function copyText(t){
+  playClick();
+  if(navigator.clipboard&&navigator.clipboard.writeText){ navigator.clipboard.writeText(t).then(()=>flash('Copied')); }
+  else { const ta=document.createElement('textarea'); ta.value=t; document.body.appendChild(ta); ta.select(); try{document.execCommand('copy'); flash('Copied');}catch(e){} document.body.removeChild(ta); }
+}
+function flash(msg){ const f=document.createElement('div'); f.textContent=msg; f.style.cssText='position:fixed;bottom:28px;left:50%;transform:translateX(-50%);background:#1A3A5C;color:white;padding:11px 22px;border-radius:20px;font-family:Barlow,sans-serif;font-weight:600;font-size:14px;z-index:200;box-shadow:0 8px 24px rgba(0,0,0,.2)'; document.body.appendChild(f); setTimeout(()=>f.remove(),1400); }
+
+// =====================================================================
+//  WELCOME + BOOT
+// =====================================================================
+document.getElementById('welcome-logo').innerHTML=STORY_LOGO_SVG;
+function dismissWelcome(){ const ov=document.getElementById('welcome-overlay'); ov.classList.add('dismissed'); try{getCtx();}catch(e){} playAdvance(); render(); }
+document.getElementById('welcome-btn').addEventListener('click',(e)=>{ e.stopPropagation(); dismissWelcome(); });
+document.getElementById('welcome-overlay').addEventListener('click',dismissWelcome);
+render();
+</script>
+</body>
+</html>
