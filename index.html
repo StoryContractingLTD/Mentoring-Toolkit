@@ -6,22 +6,28 @@
 <title>The Mentoring Toolkit | Story Learning &amp; Development</title>
 <link rel="preconnect" href="https://fonts.googleapis.com"/>
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
-<link href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;500;600;700&family=Barlow+Condensed:ital,wght@0,700;0,800;1,800&display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:ital,wght@0,400;0,500;0,600;0,700;0,800;1,800&display=swap" rel="stylesheet"/>
 <style>
 *,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
-html,body{min-height:100vh;background:#EAF4FB;font-family:'Barlow',system-ui,sans-serif;color:#333}
+html,body{min-height:100vh;background:#EAF4FB;font-family:Arial,'Helvetica Neue',Helvetica,sans-serif;color:#333}
 #app{min-height:100vh}
 body.text-lg .container{zoom:1.2;max-width:767px}
 
 /* ---------- Welcome overlay ---------- */
-.welcome-overlay{position:fixed;inset:0;z-index:100;background:#EAF4FB;display:flex;align-items:center;justify-content:center;transition:opacity .4s ease,visibility .4s ease}
+.welcome-overlay{position:fixed;inset:0;z-index:100;background:#EAF4FB;overflow:hidden;display:flex;align-items:center;justify-content:center;transition:opacity .4s ease,visibility .4s ease}
 .welcome-overlay.dismissed{opacity:0;visibility:hidden;pointer-events:none}
-.welcome-inner{text-align:center;max-width:540px;padding:32px;animation:fadeIn .6s ease both}
-.welcome-logo{margin:0 auto 28px}
-.welcome-logo svg{height:44px;width:auto}
-.welcome-title{font-family:'Barlow Condensed','Arial Narrow',sans-serif;font-size:54px;font-weight:800;color:#004B86;letter-spacing:-.02em;line-height:1.05}
-.welcome-sub{color:#666;font-size:16px;line-height:1.7;margin-top:16px}
-.welcome-btn{display:inline-flex;align-items:center;gap:10px;margin-top:28px;background:#0061AD;color:white;border:none;border-radius:24px;padding:14px 32px;font-family:'Barlow',sans-serif;font-weight:700;font-size:16px;cursor:pointer;box-shadow:0 8px 28px rgba(0,97,173,.25);transition:transform .15s ease,box-shadow .15s ease}
+.cover-shape{position:absolute;pointer-events:none;z-index:0}
+.cover-shape-1{top:-30px;right:-50px;width:360px;max-width:55vw;height:260px;background:#0061AD;clip-path:polygon(34% 0,100% 0,100% 72%)}
+.cover-shape-2{top:-10px;right:-30px;width:300px;max-width:48vw;height:200px;background:#7FB2DD;opacity:.55;clip-path:polygon(46% 0,100% 0,100% 62%)}
+.cover-shape-3{bottom:0;left:0;width:100%;height:180px;background:linear-gradient(120deg,#D4E6F5 0%,#A7CDEA 100%);clip-path:polygon(0 58%,100% 16%,100% 100%,0 100%)}
+.cover-band{position:absolute;bottom:0;left:0;width:100%;height:100px;background:#0061AD;z-index:1;clip-path:polygon(0 64%,100% 26%,100% 100%,0 100%)}
+.cover-tagline{position:absolute;right:34px;bottom:24px;z-index:2;color:#fff;font-family:'Montserrat','Segoe UI',system-ui,sans-serif;font-weight:800;font-style:italic;font-size:22px;letter-spacing:-.01em}
+.welcome-inner{position:relative;z-index:3;text-align:center;max-width:600px;padding:32px 32px 64px;animation:fadeIn .6s ease both}
+.welcome-logo{margin:0 auto 26px}
+.welcome-logo svg{height:46px;width:auto}
+.welcome-title{font-family:'Montserrat','Segoe UI',system-ui,sans-serif;font-size:clamp(40px,6.4vw,56px);font-weight:800;color:#004B86;letter-spacing:-.015em;line-height:1.04}
+.welcome-sub{color:#5a6b7a;font-size:16.5px;line-height:1.7;margin:18px auto 0;max-width:480px}
+.welcome-btn{display:inline-flex;align-items:center;gap:10px;margin-top:30px;background:#0061AD;color:white;border:none;border-radius:24px;padding:15px 34px;font-family:'Montserrat','Segoe UI',system-ui,sans-serif;font-weight:700;font-size:16px;cursor:pointer;box-shadow:0 8px 28px rgba(0,97,173,.25);transition:transform .15s ease,box-shadow .15s ease}
 .welcome-btn:hover{transform:translateY(-2px);box-shadow:0 12px 36px rgba(0,97,173,.35)}
 .welcome-btn:active{transform:scale(.97)}
 .welcome-pulse{width:10px;height:10px;border-radius:50%;background:rgba(255,255,255,.8);animation:pulse 1.8s ease-in-out infinite}
@@ -40,9 +46,10 @@ body.text-lg .container{zoom:1.2;max-width:767px}
 .logo{display:inline-flex;align-items:center;justify-content:center;height:40px}
 .logo svg{height:36px;width:auto}
 .header-right{display:flex;align-items:center;gap:10px}
-.back-btn{display:inline-flex;align-items:center;gap:8px;background:white;color:#0061AD;border:1.5px solid #d1e3f3;border-radius:20px;padding:8px 16px;font-family:'Barlow',sans-serif;font-weight:600;font-size:13px;cursor:pointer;transition:all .2s ease}
-.back-btn:hover{background:#f0f7fd;border-color:#0061AD}
-.icon-btn{display:inline-flex;align-items:center;gap:6px;background:white;color:#0061AD;border:1.5px solid #d1e3f3;border-radius:20px;padding:8px 12px;font-family:'Barlow',sans-serif;font-weight:600;font-size:12.5px;cursor:pointer;transition:all .2s ease}
+.back-btn{display:inline-flex;align-items:center;gap:8px;background:#0061AD;color:#fff;border:1.5px solid #0061AD;border-radius:22px;padding:10px 20px;font-family:'Montserrat','Segoe UI',system-ui,sans-serif;font-weight:700;font-size:13.5px;cursor:pointer;transition:all .2s ease;box-shadow:0 6px 16px rgba(0,97,173,.22)}
+.back-btn:hover{background:#004B86;border-color:#004B86;transform:translateY(-1px);box-shadow:0 8px 22px rgba(0,97,173,.3)}
+.back-btn svg{stroke:#fff}
+.icon-btn{display:inline-flex;align-items:center;gap:6px;background:white;color:#0061AD;border:1.5px solid #d1e3f3;border-radius:20px;padding:8px 12px;font-family:Arial,'Helvetica Neue',Helvetica,sans-serif;font-weight:600;font-size:12.5px;cursor:pointer;transition:all .2s ease}
 .icon-btn:hover{background:#f0f7fd;border-color:#0061AD}
 .icon-btn.muted,.icon-btn.active{background:#e8f2fb;border-color:#0061AD}
 .icon-btn svg{width:15px;height:15px}
@@ -50,25 +57,25 @@ body.text-lg .container{zoom:1.2;max-width:767px}
 /* ---------- Container ---------- */
 .container{max-width:920px;margin:0 auto;padding:8px 32px 72px}
 .title-block{text-align:center;margin:24px auto 8px;max-width:760px}
-.title{font-family:'Barlow Condensed','Arial Narrow',sans-serif;font-size:46px;font-weight:800;color:#004B86;letter-spacing:-.02em;line-height:1.1}
+.title{font-family:'Montserrat','Segoe UI',system-ui,sans-serif;font-size:40px;font-weight:800;color:#004B86;letter-spacing:-.01em;line-height:1.1}
 .subtitle{color:#666;font-size:16px;line-height:1.7;margin-top:14px}
 
 /* ---------- Home path cards ---------- */
-.intro-prompt{font-family:'Barlow Condensed',sans-serif;font-size:13px;font-weight:800;color:#8fa0b0;letter-spacing:.22em;text-transform:uppercase;margin:30px 0 4px;text-align:center}
+.intro-prompt{font-family:'Montserrat','Segoe UI',system-ui,sans-serif;font-size:13px;font-weight:800;color:#8fa0b0;letter-spacing:.22em;text-transform:uppercase;margin:30px 0 4px;text-align:center}
 .path-cards{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-top:18px}
 @media(max-width:760px){.path-cards{grid-template-columns:1fr}}
-.path-card{text-align:left;background:white;border:2px solid #e3edf6;border-radius:22px;padding:26px 24px;cursor:pointer;transition:all .22s ease;font-family:'Barlow',sans-serif;width:100%;display:flex;flex-direction:column;gap:10px;color:inherit;box-shadow:0 6px 24px rgba(0,97,173,.06)}
+.path-card{text-align:left;background:white;border:2px solid #e3edf6;border-radius:22px;padding:26px 24px;cursor:pointer;transition:all .22s ease;font-family:Arial,'Helvetica Neue',Helvetica,sans-serif;width:100%;display:flex;flex-direction:column;gap:10px;color:inherit;box-shadow:0 6px 24px rgba(0,97,173,.06)}
 .path-card:hover{transform:translateY(-4px);box-shadow:0 14px 34px rgba(0,97,173,.13)}
 .path-card.before:hover{border-color:#0061AD}
 .path-card.during:hover{border-color:#009FA0}
 .path-card.after:hover{border-color:#1A3A5C}
-.path-step{font-family:'Barlow Condensed',sans-serif;font-size:12px;font-weight:800;letter-spacing:.2em;text-transform:uppercase;color:#8fa0b0}
+.path-step{font-family:'Montserrat','Segoe UI',system-ui,sans-serif;font-size:12px;font-weight:800;letter-spacing:.2em;text-transform:uppercase;color:#8fa0b0}
 .path-icon{width:48px;height:48px;border-radius:50%;background:#e8f2fb;color:#0061AD;display:flex;align-items:center;justify-content:center}
 .path-icon svg{width:24px;height:24px}
 .path-card.during .path-icon{color:#017A80;background:#dff4f4}
 .path-card.after .path-icon{color:#1A3A5C;background:#e4e9f0}
-.path-title{font-family:'Barlow Condensed',sans-serif;font-size:24px;font-weight:800;color:#1A3A5C;line-height:1.1;letter-spacing:-.005em}
-.path-desc{color:#555;font-size:14px;line-height:1.65;flex:1}
+.path-title{font-family:'Montserrat','Segoe UI',system-ui,sans-serif;font-size:22px;font-weight:800;color:#1A3A5C;line-height:1.1;letter-spacing:-.005em}
+.path-desc{color:#555;font-size:14.5px;line-height:1.62;flex:1}
 .path-cta{font-size:14px;font-weight:700;color:#0061AD;margin-top:4px}
 .path-card.during .path-cta{color:#017A80}
 .path-card.after .path-cta{color:#1A3A5C}
@@ -76,23 +83,23 @@ body.text-lg .container{zoom:1.2;max-width:767px}
 
 /* ---------- Tool card ---------- */
 .tool-head{text-align:center;max-width:680px;margin:18px auto 26px}
-.tool-eyebrow{font-family:'Barlow Condensed',sans-serif;font-size:13px;font-weight:800;letter-spacing:.22em;text-transform:uppercase;color:#009FA0;margin-bottom:8px}
+.tool-eyebrow{font-family:'Montserrat','Segoe UI',system-ui,sans-serif;font-size:13px;font-weight:800;letter-spacing:.22em;text-transform:uppercase;color:#009FA0;margin-bottom:8px}
 .tool-eyebrow.before{color:#0061AD}.tool-eyebrow.after{color:#1A3A5C}
-.tool-title{font-family:'Barlow Condensed','Arial Narrow',sans-serif;font-size:40px;font-weight:800;color:#004B86;line-height:1.1;letter-spacing:-.01em}
+.tool-title{font-family:'Montserrat','Segoe UI',system-ui,sans-serif;font-size:34px;font-weight:800;color:#004B86;line-height:1.1;letter-spacing:-.01em}
 .tool-sub{color:#666;font-size:15.5px;line-height:1.7;margin-top:12px}
 
 .card{background:white;border-radius:24px;padding:32px 30px;box-shadow:0 6px 24px rgba(0,97,173,.07);margin-bottom:20px}
 .field{margin-bottom:22px}
 .field:last-child{margin-bottom:0}
-.field-label{font-family:'Barlow Condensed',sans-serif;font-weight:800;color:#1A3A5C;font-size:18px;letter-spacing:-.005em;margin-bottom:4px}
-.field-hint{color:#7a8a99;font-size:13.5px;line-height:1.55;margin-bottom:10px;font-style:italic}
-input[type=text],textarea,select{width:100%;font-family:'Barlow',sans-serif;font-size:15.5px;color:#2a3a4a;background:#f6fafd;border:2px solid #e3edf6;border-radius:14px;padding:13px 16px;transition:all .18s ease;resize:vertical}
+.field-label{font-family:'Montserrat','Segoe UI',system-ui,sans-serif;font-weight:700;color:#1A3A5C;font-size:17px;letter-spacing:-.005em;margin-bottom:4px}
+.field-hint{color:#7a8a99;font-size:14px;line-height:1.55;margin-bottom:10px;font-style:italic}
+input[type=text],textarea,select{width:100%;font-family:Arial,'Helvetica Neue',Helvetica,sans-serif;font-size:15.5px;color:#2a3a4a;background:#f6fafd;border:2px solid #e3edf6;border-radius:14px;padding:13px 16px;transition:all .18s ease;resize:vertical}
 textarea{min-height:74px;line-height:1.6}
 input[type=text]:focus,textarea:focus,select:focus{outline:none;border-color:#0061AD;background:#eef6fc}
 
 /* Chip toggles */
 .chips{display:flex;flex-wrap:wrap;gap:8px}
-.chip{font-family:'Barlow',sans-serif;font-size:14px;font-weight:600;color:#2a3a4a;background:#f6fafd;border:2px solid #e3edf6;border-radius:14px;padding:10px 16px;cursor:pointer;transition:all .18s ease}
+.chip{font-family:Arial,'Helvetica Neue',Helvetica,sans-serif;font-size:14px;font-weight:600;color:#2a3a4a;background:#f6fafd;border:2px solid #e3edf6;border-radius:14px;padding:10px 16px;cursor:pointer;transition:all .18s ease}
 .chip:hover{border-color:#9bc6e6}
 .chip.selected{border-color:#0061AD;background:#e8f2fb;color:#004B86}
 .chip.red.selected{border-color:#d23b2f;background:#fbe9e7;color:#a82a20}
@@ -101,7 +108,7 @@ input[type=text]:focus,textarea:focus,select:focus{outline:none;border-color:#00
 .chip.blue.selected{border-color:#0061AD;background:#e8f2fb;color:#004B86}
 
 /* Hat-check confirm toggle */
-.hatcheck{display:flex;align-items:center;gap:14px;background:#f6fafd;border:2px solid #e3edf6;border-radius:16px;padding:15px 18px;cursor:pointer;transition:all .18s ease;font-family:'Barlow',sans-serif}
+.hatcheck{display:flex;align-items:center;gap:14px;background:#f6fafd;border:2px solid #e3edf6;border-radius:16px;padding:15px 18px;cursor:pointer;transition:all .18s ease;font-family:Arial,'Helvetica Neue',Helvetica,sans-serif}
 .hatcheck:hover{border-color:#f6b27a}
 .hatcheck:focus-visible{outline:none;border-color:#fa6b02;box-shadow:0 0 0 3px rgba(250,107,2,.18)}
 .hatcheck.on{border-color:#fa6b02;background:#fff4ea}
@@ -114,7 +121,7 @@ input[type=text]:focus,textarea:focus,select:focus{outline:none;border-color:#00
 
 /* Buttons */
 .btn-row{display:flex;flex-wrap:wrap;gap:12px;margin-top:8px}
-.btn{display:inline-flex;align-items:center;gap:8px;border-radius:24px;padding:13px 26px;font-family:'Barlow',sans-serif;font-weight:700;font-size:15px;cursor:pointer;transition:all .2s ease;border:1.5px solid #d1e3f3;background:white;color:#0061AD}
+.btn{display:inline-flex;align-items:center;gap:8px;border-radius:24px;padding:13px 26px;font-family:Arial,'Helvetica Neue',Helvetica,sans-serif;font-weight:700;font-size:15px;cursor:pointer;transition:all .2s ease;border:1.5px solid #d1e3f3;background:white;color:#0061AD}
 .btn:hover{background:#f0f7fd;border-color:#0061AD}
 .btn.primary{background:#0061AD;color:white;border-color:#0061AD;box-shadow:0 6px 18px rgba(0,97,173,.2)}
 .btn.primary:hover{background:#004B86;transform:translateY(-1px);box-shadow:0 8px 24px rgba(0,97,173,.3)}
@@ -124,16 +131,16 @@ input[type=text]:focus,textarea:focus,select:focus{outline:none;border-color:#00
 
 /* During: stage tabs */
 .tabs{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:18px;justify-content:center}
-.tab{font-family:'Barlow Condensed',sans-serif;font-weight:800;font-size:15px;letter-spacing:.02em;text-transform:uppercase;color:#5a6b7a;background:white;border:2px solid #e3edf6;border-radius:16px;padding:11px 18px;cursor:pointer;transition:all .18s ease;display:flex;align-items:center;gap:9px}
+.tab{font-family:'Montserrat','Segoe UI',system-ui,sans-serif;font-weight:700;font-size:13.5px;letter-spacing:.04em;text-transform:uppercase;color:#5a6b7a;background:white;border:2px solid #e3edf6;border-radius:16px;padding:11px 18px;cursor:pointer;transition:all .18s ease;display:flex;align-items:center;gap:9px}
 .tab .tab-num{width:22px;height:22px;border-radius:50%;background:#eef3f8;color:#5a6b7a;font-size:13px;display:flex;align-items:center;justify-content:center;font-weight:800}
 .tab:hover{border-color:#9bc6e6}
 .tab.active{border-color:#009FA0;background:#e6f5f5;color:#017A80}
 .tab.active .tab-num{background:#009FA0;color:white}
 
 .stage-card{background:white;border-radius:24px;padding:30px 30px;box-shadow:0 6px 24px rgba(0,97,173,.07);animation:fadeIn .3s ease both}
-.stage-name{font-family:'Barlow Condensed','Arial Narrow',sans-serif;font-size:30px;font-weight:800;color:#1A3A5C;line-height:1.1}
+.stage-name{font-family:'Montserrat','Segoe UI',system-ui,sans-serif;font-size:26px;font-weight:800;color:#1A3A5C;line-height:1.1}
 .stage-lede{color:#555;font-size:15px;line-height:1.7;margin:10px 0 22px}
-.block-label{font-family:'Barlow Condensed',sans-serif;font-size:12.5px;font-weight:800;letter-spacing:.16em;text-transform:uppercase;color:#009FA0;margin:22px 0 10px}
+.block-label{font-family:'Montserrat','Segoe UI',system-ui,sans-serif;font-size:12.5px;font-weight:800;letter-spacing:.16em;text-transform:uppercase;color:#009FA0;margin:22px 0 10px}
 .reminders{list-style:none;display:flex;flex-direction:column;gap:9px}
 .reminders li{position:relative;padding-left:28px;color:#3a4a5a;font-size:15px;line-height:1.6}
 .reminders li::before{content:'';position:absolute;left:4px;top:8px;width:8px;height:8px;border-radius:50%;background:#009FA0}
@@ -142,7 +149,7 @@ input[type=text]:focus,textarea:focus,select:focus{outline:none;border-color:#00
 .stem strong{font-style:normal;color:#017A80}
 
 .style-bar{background:#f6fafd;border:1px solid #e3edf6;border-radius:16px;padding:16px 18px;margin-bottom:18px}
-.style-bar-label{font-family:'Barlow Condensed',sans-serif;font-size:12.5px;font-weight:800;letter-spacing:.14em;text-transform:uppercase;color:#8fa0b0;margin-bottom:10px}
+.style-bar-label{font-family:'Montserrat','Segoe UI',system-ui,sans-serif;font-size:12.5px;font-weight:800;letter-spacing:.14em;text-transform:uppercase;color:#8fa0b0;margin-bottom:10px}
 .style-tip{margin-top:12px;font-size:14.5px;line-height:1.6;color:#3a4a5a;display:none}
 .style-tip.show{display:block;animation:fadeIn .25s ease both}
 .style-tip strong{color:#1A3A5C}
@@ -150,16 +157,20 @@ input[type=text]:focus,textarea:focus,select:focus{outline:none;border-color:#00
 /* Result / summary card */
 .summary{background:linear-gradient(135deg,#0061AD 0%,#1A3A5C 100%);border-radius:24px;padding:34px 32px;color:white;box-shadow:0 12px 36px rgba(0,97,173,.18);margin-bottom:20px}
 .summary.after{background:linear-gradient(135deg,#1A3A5C 0%,#0A1A2C 100%)}
-.summary h2{font-family:'Barlow Condensed','Arial Narrow',sans-serif;font-size:30px;font-weight:800;line-height:1.1;margin-bottom:4px}
+.summary h2{font-family:'Montserrat','Segoe UI',system-ui,sans-serif;font-size:26px;font-weight:800;line-height:1.1;margin-bottom:4px}
 .summary .sum-sub{opacity:.85;font-size:14.5px;line-height:1.6;margin-bottom:20px}
 .sum-item{padding:14px 0;border-top:1px solid rgba(255,255,255,.18)}
 .sum-item:first-of-type{border-top:none}
-.sum-q{font-family:'Barlow Condensed',sans-serif;font-weight:800;letter-spacing:.04em;text-transform:uppercase;font-size:12.5px;opacity:.8;margin-bottom:4px}
+.sum-q{font-family:'Montserrat','Segoe UI',system-ui,sans-serif;font-weight:800;letter-spacing:.04em;text-transform:uppercase;font-size:12.5px;opacity:.8;margin-bottom:4px}
 .sum-a{font-size:15.5px;line-height:1.6}
 .sum-pills{display:flex;flex-wrap:wrap;gap:8px;margin-top:6px}
 .sum-pill{background:rgba(255,255,255,.16);border-radius:12px;padding:6px 12px;font-size:13.5px;font-weight:600}
+.sum-advice-label{font-size:14.5px;line-height:1.55;margin-top:12px;opacity:.92}
+.sum-advice{list-style:none;margin-top:8px;display:flex;flex-direction:column;gap:7px}
+.sum-advice li{position:relative;padding-left:18px;font-size:15px;line-height:1.55}
+.sum-advice li::before{content:'';position:absolute;left:2px;top:8px;width:6px;height:6px;border-radius:50%;background:#7fc4ff}
 .sum-followup{background:rgba(250,107,2,.18);border:1px solid rgba(250,107,2,.55);border-radius:14px;padding:14px 16px;margin:14px 0 4px}
-.sum-followup .fu-label{font-family:'Barlow Condensed',sans-serif;font-weight:800;letter-spacing:.06em;text-transform:uppercase;font-size:12.5px;color:#ffd9b3;margin-bottom:6px;display:flex;align-items:center;gap:7px}
+.sum-followup .fu-label{font-family:'Montserrat','Segoe UI',system-ui,sans-serif;font-weight:800;letter-spacing:.06em;text-transform:uppercase;font-size:12.5px;color:#ffd9b3;margin-bottom:6px;display:flex;align-items:center;gap:7px}
 .sum-followup .fu-body{font-size:15.5px;line-height:1.6;color:#fff;white-space:pre-wrap}
 
 .tipbox{background:#fff7ed;border:1px solid #f8d9b0;border-radius:16px;padding:16px 18px;margin-bottom:12px;display:flex;gap:12px}
@@ -190,6 +201,9 @@ input[type=text]:focus,textarea:focus,select:focus{outline:none;border-color:#00
   .sum-item{border-top:1px solid #e6eef6;padding:11px 0;break-inside:avoid}
   .sum-q{color:#0061AD;opacity:1}
   .sum-a{color:#2a3a4a}
+  .sum-advice-label{color:#3a4a5a;opacity:1}
+  .sum-advice li{color:#2a3a4a}
+  .sum-advice li::before{background:#0061AD}
 
   /* Small solid colour blocks where they earn their place */
   .sum-followup{background:#fff4ea!important;border:1px solid #fa6b02;border-left:5px solid #fa6b02;-webkit-print-color-adjust:exact;print-color-adjust:exact;margin:12px 0 2px;padding:11px 14px;break-inside:avoid}
@@ -209,21 +223,43 @@ input[type=text]:focus,textarea:focus,select:focus{outline:none;border-color:#00
   .title{font-size:38px}.tool-title{font-size:32px}
   .card,.stage-card{padding:24px 20px}
 }
+
+/* Pulsing top home button */
+@keyframes homePulse{
+  0%,100%{ box-shadow:0 6px 16px rgba(0,97,173,.22), 0 0 0 0 rgba(0,97,173,.40); }
+  50%{ box-shadow:0 7px 18px rgba(0,97,173,.30), 0 0 0 8px rgba(0,97,173,0); }
+}
+.back-btn{ animation:homePulse 2.1s ease-in-out infinite; }
+.back-btn:hover{ animation-play-state:paused; }
+/* Subtle 'back to top' button */
+.to-top{ position:fixed; right:22px; bottom:22px; z-index:90; width:44px; height:44px; display:flex; align-items:center; justify-content:center; border-radius:50%; background:rgba(255,255,255,.85); color:#0061AD; border:1.5px solid #d1e3f3; box-shadow:0 4px 14px rgba(0,97,173,.16); cursor:pointer; opacity:0; visibility:hidden; transform:translateY(8px); transition:opacity .3s ease, transform .3s ease, visibility .3s ease, background .2s ease; -webkit-backdrop-filter:blur(4px); backdrop-filter:blur(4px); }
+.to-top.show{ opacity:.92; visibility:visible; transform:translateY(0); }
+.to-top:hover{ opacity:1; background:#fff; border-color:#0061AD; }
+.to-top svg{ width:20px; height:20px; }
+@media print{ .to-top{ display:none!important; } }
 </style>
 </head>
 <body>
 
 <div class="welcome-overlay" id="welcome-overlay">
+  <span class="cover-shape cover-shape-1"></span>
+  <span class="cover-shape cover-shape-2"></span>
+  <span class="cover-shape cover-shape-3"></span>
+  <span class="cover-band"></span>
   <div class="welcome-inner">
     <div class="welcome-logo" id="welcome-logo"></div>
-    <h1 class="welcome-title">The Mentoring Toolkit</h1>
-    <p class="welcome-sub">A practical companion for your mentoring conversations. Prepare before a session, stay grounded during it, and reflect afterwards. It backs up your Mentor Training and the Mentor Handbook.</p>
+    <h1 class="welcome-title">The Mentoring<br/>Toolkit</h1>
+    <p class="welcome-sub">A practical companion for your mentoring conversations. Prepare before a session, stay grounded during it, and reflect afterwards.</p>
     <button class="welcome-btn" id="welcome-btn"><span class="welcome-pulse"></span> Begin</button>
   </div>
+  <div class="cover-tagline">Grow your people.</div>
 </div>
 
 <div id="app"></div>
 
+<button class="to-top" id="to-top-btn" title="Back to top" aria-label="Back to top"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><polyline points="18 15 12 9 6 15"/></svg></button>
+
+<script defer src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
 <script>
 // =====================================================================
 //  STORY LOGO
@@ -238,6 +274,8 @@ const ICON_DURING = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" 
 const ICON_AFTER = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/><path d="M3 3v5h5"/><path d="m9 12 2 2 4-4"/></svg>';
 const ICON_COPY = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>';
 const ICON_PRINT = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 6 2 18 2 18 9"/><path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/><rect x="6" y="14" width="12" height="8"/></svg>';
+const ICON_DOWNLOAD = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>';
+const ICON_REFRESH = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="1 4 1 10 7 10"/><path d="M3.51 15a9 9 0 1 0 2.13-9.36L1 10"/></svg>';
 const ICON_HOME = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="m3 9 9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg>';
 const ICON_CHECK = '<svg viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>';
 const ICON_FOLLOWUP = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" style="width:14px;height:14px"><polyline points="9 11 12 14 22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg>';
@@ -263,10 +301,50 @@ function toggleLargeText(){ largeText=!largeText; document.body.classList.toggle
 //  CONTENT  (all drawn from the Mentor Handbook)
 // =====================================================================
 const COLOURS = {
-  red:    { name:'Fiery Red',      tip:'Be concise and get to the point. Do not be afraid to challenge.' },
-  yellow: { name:'Sunshine Yellow',tip:'Be engaging and flexible. Explore the options together and involve them.' },
-  green:  { name:'Earth Green',    tip:'Consider their feelings, show genuine interest, be warm, and share a little of yourself.' },
-  blue:   { name:'Cool Blue',      tip:'Be factual and well prepared. Answer their questions and give them time to consider.' }
+  red: {
+    name:'Fiery Red',
+    tip:'Be concise and get to the point. Do not be afraid to challenge.',
+    leads:'they tend to be direct, decisive and focused on results. They value their time, like to get to the point, and respond well to a clear sense of purpose and progress.',
+    comms:[
+      'Be concise and lead with the point or the outcome, then add the detail only if they want it.',
+      'Be confident and direct. They will not be put off by honest, well-judged challenge.',
+      'Offer a couple of options and let them choose. They like to feel in control of the decision.',
+      'Keep the pace up and stay focused. Avoid long preambles or going round the houses.'
+    ]
+  },
+  yellow: {
+    name:'Sunshine Yellow',
+    tip:'Be engaging and flexible. Explore the options together and involve them.',
+    leads:'they tend to be sociable, enthusiastic and ideas-led. They often think out loud, enjoy a bit of warmth and interaction, and engage best when the conversation feels open and energising.',
+    comms:[
+      'Be friendly and engaging. A little warmth and informality goes a long way.',
+      'Give them room to talk and think aloud. Ideas often take shape as they speak.',
+      'Stay with the bigger picture before the detail, and explore the options together.',
+      'Recognise their input and enthusiasm. Acknowledgement matters to them.'
+    ]
+  },
+  green: {
+    name:'Earth Green',
+    tip:'Consider their feelings, show genuine interest, be warm, and share a little of yourself.',
+    leads:'they tend to be thoughtful, caring and steady. They value trust and genuine relationships, take time to weigh things up, and open up most when they feel listened to and unhurried.',
+    comms:[
+      'Be warm and patient. Show genuine, personal interest and let the conversation breathe.',
+      'Give them time and space. Do not rush them to a conclusion or fill every silence.',
+      'Listen properly and check how things feel for them, not just what the plan is.',
+      'Be sincere and consistent. Trust is what makes the real conversation possible.'
+    ]
+  },
+  blue: {
+    name:'Cool Blue',
+    tip:'Be factual and well prepared. Answer their questions and give them time to consider.',
+    leads:'they tend to be considered, precise and thorough. They like to understand the detail, think before they speak, and trust the conclusions they have had time to reason through.',
+    comms:[
+      'Be prepared and factual. Back up what you say and avoid overstating things.',
+      'Give them time to think. They may want to reflect before they respond, and that is fine.',
+      'Go at a steady pace and welcome their questions rather than rushing past them.',
+      'Where it helps, follow up in writing so they can review it in their own time.'
+    ]
+  }
 };
 
 const STAGES = [
@@ -338,7 +416,7 @@ const STAGES = [
 // =====================================================================
 let state = { view:'home', stage:'listen', colour:null,
   before:{ who:'', lastsession:'', onmind:'', listen:'', resist:'', hat:false, colour:null },
-  after:{ listen:null, ask:null, own:null, challenge:null, next:'' } };
+  after:{ listen:null, ask:null, own:null, challenge:null, remember:'', next:'' } };
 
 const app = () => document.getElementById('app');
 
@@ -410,10 +488,10 @@ function renderBefore(){
     + field('What will you resist jumping straight in on?','Name where you will be tempted to give the answer, so you can hold back and ask first.','resist','textarea',b.resist)
     + '<div class="field"><div class="field-label">A quick hat check</div>'
     + '<div class="hatcheck'+(b.hat?' on':'')+'" id="hatcheck" role="checkbox" aria-checked="'+(b.hat?'true':'false')+'" tabindex="0"><span class="hat-box">'+ICON_CHECK+'</span><span class="hat-text">I am going in as a mentor, not their manager.</span></div></div>'
-    + '<div class="field"><div class="field-label">Their Insights colour energy <span style="font-weight:400;color:#8fa0b0;font-size:14px">(optional)</span></div>'
-    + '<div class="field-hint">If you know it, we will add a quick steer on adapting your style.</div>'
+    + '<div class="field"><div class="field-label">What colour energy does your mentee lead with?</div>'
+    + '<div class="field-hint">Use it as a prompt, not a label. The People Team can help if your mentee is not sure of theirs.</div>'
     + colourChips(b.colour,'before')+'</div>'
-    + '<div class="btn-row no-print"><button class="btn primary" id="build-prep">Build my prep card</button></div>'
+    + '<div class="btn-row no-print"><button class="btn primary" id="build-prep">Build my prep card</button><button class="btn" id="clear-before">'+ICON_REFRESH+' Clear fields</button></div>'
     + '</div>'
     + '<div id="prep-out"></div>'
     + '</div></div>';
@@ -421,14 +499,64 @@ function renderBefore(){
   bindField('who','before'); bindField('lastsession','before'); bindField('onmind','before'); bindField('listen','before'); bindField('resist','before');
   bindColourChips('before');
   const hc=document.getElementById('hatcheck');
-  if(hc){ const toggleHat=()=>{ playClick(); state.before.hat=!state.before.hat; renderBefore(); };
+  if(hc){ const toggleHat=()=>{ playClick(); state.before.hat=!state.before.hat; render(); };
     hc.addEventListener('click',toggleHat);
     hc.addEventListener('keydown',e=>{ if(e.key===' '||e.key==='Enter'){ e.preventDefault(); toggleHat(); } });
   }
   document.getElementById('build-prep').addEventListener('click',()=>{ playReveal(); buildPrep(); });
+  document.getElementById('clear-before').addEventListener('click',()=>{ if(!confirm('Clear all fields and start this prep afresh?')) return; state.before={ who:'', lastsession:'', onmind:'', listen:'', resist:'', hat:false, colour:null }; playClick(); render(); });
   if(b._built) buildPrep(true);
 }
 
+function pdfLib(){ return (window.jspdf && window.jspdf.jsPDF) ? window.jspdf.jsPDF : null; }
+function prepBlocks(){
+  const b=state.before; const out=[];
+  if(b.who) out.push({label:'Session focus', body:b.who});
+  if(b.lastsession) out.push({label:'Follow up on', body:b.lastsession});
+  if(b.onmind) out.push({label:'Likely on their mind', body:b.onmind});
+  if(b.listen) out.push({label:'I will listen for', body:b.listen});
+  if(b.resist) out.push({label:'I will hold back on', body:b.resist});
+  if(b.hat) out.push({label:'Hat check', body:'Going in as a mentor, not their manager.'});
+  if(b.colour){ const c=COLOURS[b.colour];
+    out.push({label:'Adapting my style', body:'Bear in mind your mentee leads with '+c.name+'. This means '+c.leads});
+    out.push({label:'The best way to communicate with someone who leads with '+c.name+' is often to:', bullets:c.comms});
+  }
+  out.push({label:'The three things to get right', body:'Listen first.  Ask before telling.  Share as a story.'});
+  return out;
+}
+function reflectBlocks(tips){
+  const a=state.after; const out=[];
+  AFTER_Q.forEach(item=>{ if(a[item.key]){ const lbl=item.opts.find(o=>o[0]===a[item.key])[1]; out.push({label:item.q, body:lbl}); } });
+  if(a.remember) out.push({label:'To remember for next time', body:a.remember});
+  if(a.next) out.push({label:'Next time I will', body:a.next});
+  if(tips && tips.length){ tips.forEach(t=> out.push({label:t[0], body:t[1]})); }
+  return out;
+}
+function makePdf(filename, title, subtitle, blocks){
+  const JsPDF=pdfLib();
+  if(!JsPDF){ window.print(); return; }
+  const doc=new JsPDF({unit:'pt', format:'a4'});
+  const pageW=doc.internal.pageSize.getWidth();
+  const pageH=doc.internal.pageSize.getHeight();
+  const margin=48; const contentW=pageW-margin*2; let y=0;
+  doc.setFillColor(0,97,173); doc.rect(0,0,pageW,84,'F');
+  doc.setTextColor(255,255,255); doc.setFont('helvetica','bold'); doc.setFontSize(20);
+  doc.text(title, margin, 45);
+  if(subtitle){ doc.setFont('helvetica','normal'); doc.setFontSize(11); doc.text(subtitle, margin, 66); }
+  y=84+34;
+  const ensure=(h)=>{ if(y+h > pageH-margin){ doc.addPage(); y=margin; } };
+  const writeLines=(txt, gap, indent)=>{ const lines=doc.splitTextToSize(String(txt), contentW-(indent||0)); lines.forEach(line=>{ ensure(gap); doc.text(line, margin+(indent||0), y); y+=gap; }); };
+  blocks.forEach(bl=>{
+    ensure(30);
+    doc.setTextColor(0,75,134); doc.setFont('helvetica','bold'); doc.setFontSize(12);
+    writeLines(bl.label, 16, 0); y+=2;
+    doc.setTextColor(45,45,45); doc.setFont('helvetica','normal'); doc.setFontSize(11);
+    if(bl.body) writeLines(bl.body, 15, 0);
+    if(bl.bullets){ bl.bullets.forEach(b=>{ const lines=doc.splitTextToSize(String(b), contentW-16); lines.forEach((line,i)=>{ ensure(15); doc.text((i===0?'\u2022  ':'   ')+line, margin+2, y); y+=15; }); }); }
+    y+=12;
+  });
+  doc.save(filename);
+}
 function buildPrep(silent){
   const b=state.before; b._built=true;
   let items='';
@@ -438,14 +566,21 @@ function buildPrep(silent){
   if(b.listen) items+=sumItem('I will listen for',esc(b.listen));
   if(b.resist) items+=sumItem('I will hold back on',esc(b.resist));
   if(b.hat) items+=sumItem('Hat check','Going in as a mentor, not their manager.');
-  if(b.colour) items+=sumItem('Adapting my style ('+COLOURS[b.colour].name+')',COLOURS[b.colour].tip);
+  if(b.colour){
+    const c=COLOURS[b.colour];
+    const bullets=c.comms.map(x=>'<li>'+x+'</li>').join('');
+    items+='<div class="sum-item"><div class="sum-q">Adapting my style</div>'
+      + '<div class="sum-a">Bear in mind your mentee leads with <strong>'+c.name+'</strong>. This means '+c.leads+'</div>'
+      + '<div class="sum-advice-label">The best way to communicate with someone who leads with '+c.name+' is often to:</div>'
+      + '<ul class="sum-advice">'+bullets+'</ul></div>';
+  }
   items+=sumItem('The three things to get right','<div class="sum-pills"><span class="sum-pill">Listen first</span><span class="sum-pill">Ask before telling</span><span class="sum-pill">Share as a story</span></div>');
   const out=document.getElementById('prep-out');
   out.innerHTML='<div class="summary"><h2>Your prep card</h2><div class="sum-sub">A quick read just before you go in.</div>'+items+'</div>'
     + '<div class="btn-row no-print"><button class="btn primary" id="copy-prep">'+ICON_COPY+' Copy</button>'
-    + '<button class="btn" id="print-prep">'+ICON_PRINT+' Print or save as PDF</button></div>';
+    + '<button class="btn" id="save-prep">'+ICON_DOWNLOAD+' Save PDF</button></div>';
   document.getElementById('copy-prep').addEventListener('click',()=>copyText(prepText()));
-  document.getElementById('print-prep').addEventListener('click',()=>{ playClick(); window.print(); });
+  document.getElementById('save-prep').addEventListener('click',()=>{ playClick(); makePdf('Mentoring-Prep-Card.pdf','Mentoring Prep Card','A quick read just before you go in.', prepBlocks()); });
   if(!silent) out.scrollIntoView({behavior:'smooth',block:'start'});
 }
 function prepText(){
@@ -456,7 +591,12 @@ function prepText(){
   if(b.listen) t+='I will listen for: '+b.listen+'\n';
   if(b.resist) t+='I will hold back on: '+b.resist+'\n';
   if(b.hat) t+='Hat check: Going in as a mentor, not their manager.\n';
-  if(b.colour) t+='Adapting my style ('+COLOURS[b.colour].name+'): '+COLOURS[b.colour].tip+'\n';
+  if(b.colour){
+    const c=COLOURS[b.colour];
+    t+='\nAdapting my style: Your mentee leads with '+c.name+'. This means '+c.leads+'\n';
+    t+='The best way to communicate with someone who leads with '+c.name+' is often to:\n';
+    c.comms.forEach(x=> t+='- '+x+'\n');
+  }
   t+='\nThe three things: Listen first. Ask before telling. Share as a story.';
   return t;
 }
@@ -468,9 +608,9 @@ function renderDuring(){
     + '<div class="tool-head"><div class="tool-eyebrow">During &middot; In the conversation</div>'
     + '<h2 class="tool-title">The conversation</h2>'
     + '<p class="tool-sub">Four moves, in order. Glance at whichever one you need. The aim is to ask before you tell, not to turn the session into coaching.</p></div>'
-    + '<div class="style-bar no-print"><div class="style-bar-label">Adapt to their Insights colour energy (optional)</div>'
+    + '<div class="style-bar no-print"><div class="style-bar-label">Adapt to the colour energy your mentee leads with</div>'
     + colourChips(state.colour,'during')
-    + '<div class="style-tip'+(state.colour?' show':'')+'" id="style-tip">'+(state.colour?'<strong>'+COLOURS[state.colour].name+'.</strong> '+COLOURS[state.colour].tip:'')+'</div></div>'
+    + '<div class="style-tip'+(state.colour?' show':'')+'" id="style-tip">'+(state.colour?'Your mentee leads with <strong>'+COLOURS[state.colour].name+'</strong>. '+COLOURS[state.colour].tip:'')+'</div></div>'
     + '<div class="tabs">'+tabs+'</div>'
     + '<div id="stage-out"></div>'
     + '<p class="foot-note">These are the three things great mentors do well, with a fourth move to close. The Mentor Handbook has more on giving feedback, challenging well and encouraging ownership.</p>'
@@ -509,14 +649,17 @@ function renderAfter(){
     + '<h2 class="tool-title">A look back</h2>'
     + '<p class="tool-sub">Two honest minutes. No scorecard, just a nudge for next time.</p></div>'
     + '<div class="card">'+qs
-    + field('One thing I will do differently next time','Specific beats vague. &ldquo;I will ask three questions before I share any advice&rdquo; is the kind of thing that sticks.','next','textarea',a.next)
-    + '<div class="btn-row no-print"><button class="btn primary" id="build-reflect">See my reflection</button></div>'
+    + field('What do I need to remember from our discussion for next time?','Note anything you will want to pick up next time, and record it somewhere you will see it so it does not get lost.','remember','textarea',a.remember)
+    + field('What will I do differently next time?','Be specific, and give it a proper think. &ldquo;I will ask three questions before I share any advice&rdquo; is the kind of thing that sticks.','next','textarea',a.next)
+    + '<div class="btn-row no-print"><button class="btn primary" id="build-reflect">See my reflection</button><button class="btn" id="clear-after">'+ICON_REFRESH+' Clear fields</button></div>'
     + '</div><div id="reflect-out"></div></div></div>';
   document.querySelectorAll('.chips').forEach(group=>{
-    group.querySelectorAll('.chip').forEach(ch=> ch.addEventListener('click',()=>{ playClick(); state.after[group.dataset.q]=ch.dataset.val; renderAfter(); }));
+    group.querySelectorAll('.chip').forEach(ch=> ch.addEventListener('click',()=>{ playClick(); state.after[group.dataset.q]=ch.dataset.val; render(); }));
   });
+  bindField('remember','after');
   bindField('next','after');
   document.getElementById('build-reflect').addEventListener('click',()=>{ playReveal(); buildReflect(); });
+  document.getElementById('clear-after').addEventListener('click',()=>{ if(!confirm('Clear all answers and start this reflection afresh?')) return; state.after={ listen:null, ask:null, own:null, challenge:null, remember:'', next:'' }; playClick(); render(); });
   if(a._built) buildReflect(true);
 }
 function buildReflect(silent){
@@ -528,6 +671,7 @@ function buildReflect(silent){
   if(a.challenge==='no') tips.push(['Challenge is part of the role, not an optional extra.','A wise-friend question, even an uncomfortable one, helps them grow. Care enough to be honest.']);
   let body='<div class="summary after"><h2>Your reflection</h2><div class="sum-sub">Honest beats tidy. This is just for you.</div>';
   AFTER_Q.forEach(item=>{ if(a[item.key]){ const lbl=item.opts.find(o=>o[0]===a[item.key])[1]; body+=sumItem(item.q,lbl); } });
+  if(a.remember) body+=sumItem('To remember for next time',esc(a.remember));
   if(a.next) body+=sumItem('Next time I will',esc(a.next));
   body+='</div>';
   let tipHtml=tips.map(t=>'<div class="tipbox"><div class="tip-dot">!</div><div class="tip-text"><strong>'+t[0]+'</strong> '+t[1]+'</div></div>').join('');
@@ -536,14 +680,15 @@ function buildReflect(silent){
   const out=document.getElementById('reflect-out');
   out.innerHTML=body+tipHtml+signpost
     + '<div class="btn-row no-print" style="margin-top:16px"><button class="btn primary" id="copy-reflect">'+ICON_COPY+' Copy</button>'
-    + '<button class="btn" id="print-reflect">'+ICON_PRINT+' Print or save as PDF</button></div>';
+    + '<button class="btn" id="save-reflect">'+ICON_DOWNLOAD+' Save PDF</button></div>';
   document.getElementById('copy-reflect').addEventListener('click',()=>copyText(reflectText(tips)));
-  document.getElementById('print-reflect').addEventListener('click',()=>{ playClick(); window.print(); });
+  document.getElementById('save-reflect').addEventListener('click',()=>{ playClick(); makePdf('Mentoring-Reflection.pdf','Mentoring Reflection','Honest beats tidy. This is just for you.', reflectBlocks(tips)); });
   if(!silent) out.scrollIntoView({behavior:'smooth',block:'start'});
 }
 function reflectText(tips){
   const a=state.after; let t='MENTORING REFLECTION\n\n';
   AFTER_Q.forEach(item=>{ if(a[item.key]){ const lbl=item.opts.find(o=>o[0]===a[item.key])[1]; t+=item.q+' '+lbl+'\n'; } });
+  if(a.remember) t+='\nTo remember for next time: '+a.remember+'\n';
   if(a.next) t+='\nNext time I will: '+a.next+'\n';
   if(tips&&tips.length){ t+='\nWorth a look:\n'; tips.forEach(x=> t+='- '+x[0]+' '+x[1]+'\n'); }
   return t;
@@ -569,7 +714,7 @@ function bindColourChips(group){
   wrap.querySelectorAll('.chip').forEach(ch=> ch.addEventListener('click',()=>{
     playClick();
     const val=ch.dataset.colour;
-    if(group==='before'){ state.before.colour = (state.before.colour===val?null:val); renderBefore(); }
+    if(group==='before'){ state.before.colour = (state.before.colour===val?null:val); render(); }
     else { state.colour = (state.colour===val?null:val); render(); }
   }));
 }
@@ -580,12 +725,19 @@ function copyText(t){
   if(navigator.clipboard&&navigator.clipboard.writeText){ navigator.clipboard.writeText(t).then(()=>flash('Copied')); }
   else { const ta=document.createElement('textarea'); ta.value=t; document.body.appendChild(ta); ta.select(); try{document.execCommand('copy'); flash('Copied');}catch(e){} document.body.removeChild(ta); }
 }
-function flash(msg){ const f=document.createElement('div'); f.textContent=msg; f.style.cssText='position:fixed;bottom:28px;left:50%;transform:translateX(-50%);background:#1A3A5C;color:white;padding:11px 22px;border-radius:20px;font-family:Barlow,sans-serif;font-weight:600;font-size:14px;z-index:200;box-shadow:0 8px 24px rgba(0,0,0,.2)'; document.body.appendChild(f); setTimeout(()=>f.remove(),1400); }
+function flash(msg){ const f=document.createElement('div'); f.textContent=msg; f.style.cssText='position:fixed;bottom:28px;left:50%;transform:translateX(-50%);background:#1A3A5C;color:white;padding:11px 22px;border-radius:20px;font-family:Arial,"Helvetica Neue",Helvetica,sans-serif;font-weight:600;font-size:14px;z-index:200;box-shadow:0 8px 24px rgba(0,0,0,.2)'; document.body.appendChild(f); setTimeout(()=>f.remove(),1400); }
 
 // =====================================================================
 //  WELCOME + BOOT
 // =====================================================================
 document.getElementById('welcome-logo').innerHTML=STORY_LOGO_SVG;
+(function(){
+  const tt=document.getElementById('to-top-btn'); if(!tt) return;
+  tt.addEventListener('click',()=>{ window.scrollTo({top:0,behavior:'smooth'}); });
+  const onScroll=()=>{ if(window.scrollY>200){ tt.classList.add('show'); } else { tt.classList.remove('show'); } };
+  window.addEventListener('scroll',onScroll,{passive:true});
+  onScroll();
+})();
 function dismissWelcome(){ const ov=document.getElementById('welcome-overlay'); ov.classList.add('dismissed'); try{getCtx();}catch(e){} playAdvance(); render(); }
 document.getElementById('welcome-btn').addEventListener('click',dismissWelcome);
 render();
